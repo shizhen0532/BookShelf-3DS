@@ -1,0 +1,24 @@
+# build outputs
+build/
+dist/
+*.elf
+*.map
+*.smdh
+bookshelf.3dsx
+bookshelf.smdh
+
+# local-only working dirs / caches
+_artifacts/
+_hw/
+_smoke/
+emulator/
+testdata/
+cache/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+
+# test QA caches
+tests/shots/
