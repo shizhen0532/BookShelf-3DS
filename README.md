@@ -70,7 +70,7 @@
 |---|---|---|
 | ![icon](screenshots/19-home-icon-48.png) | ![banner](screenshots/21-banner.png) | ![start](screenshots/05-shelf-start-menu.png) |
 
-更多截图：`screenshots/`（27 张 + 联系表 `24-contact-sheet.png`），扫描动画循环 GIF：`screenshots/scan-chibi-run.gif`。
+更多截图：`screenshots/`（27 张游戏截图 + 联系表 `24-contact-sheet.png` + 安装二维码/分享卡 + 奔跑 GIF `scan-chibi-run.gif`）。
 
 ## 📥 下载与安装
 
@@ -88,6 +88,17 @@
 SHA-256（v1.8.0）：
 - CIA：`391db769be823f5543caf2e6f30c245c56a03b5296838a6e4b97b2587d56ee67`（3,269,568 B）
 - 3DSX：`456748b667160acbc3b3e48ccde282cc1e73c9ef5ec6a0a796665307f401f5bd`（3,424,272 B）
+
+### 扫码安装（FBI）
+
+<img src="screenshots/install-card.png" width="430" alt="FBI 扫码安装 · 轻书架 BookShelf 3DS v1.8.0">
+
+3DS 打开 **FBI → Remote Install → Scan QR Code**，扫描上方二维码即可安装最新版 CIA（链接指向 Release 的 `latest` 资产，永久有效，**不需要和电脑在同一个 WiFi**）：
+
+`https://github.com/shizhen0532/BookShelf-3DS/releases/latest/download/BookShelf-3DS.cia`
+
+> 需要 FBI 2.6.x（走 3DS 系统 HTTPS）；若扫码报错或提示 `failed to install from URL`，请用电脑下载 `BookShelf-3DS.cia` 拷到 SD 卡，按下面「方法 A」用 FBI 安装。
+> 安装前先删除 HOME 里旧版「轻书架」图标（见方法 A 第 2 步）。纯二维码图片：[`screenshots/install-qr.png`](screenshots/install-qr.png)。
 
 ### 安装方法
 
