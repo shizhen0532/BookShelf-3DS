@@ -1,0 +1,183 @@
+{
+ "prompt": {
+  "1": {
+   "class_type": "CheckpointLoaderSimple",
+   "inputs": {
+    "ckpt_name": "animagine-xl-4.0.safetensors"
+   }
+  },
+  "2": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "pixel art, 16-bit, chibi, 1girl, solo, lying on the ground, asleep, fallen down, closed eyes, zzz, long blue hair, blue gradient hair, ahoge, white frilled maid headdress, whale ear fins, navy blue maid dress, white apron, whale print, side view, facing right, flat color, limited palette, dark outline, solid green background, simple background, masterpiece, best quality",
+    "clip": [
+     "1",
+     1
+    ]
+   }
+  },
+  "3": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "lowres, bad anatomy, bad hands, missing fingers, extra digits, text, watermark, signature, username, 3d, realistic, photo, blurry, multiple views, front view, back view, extra characters, inconsistent, asymmetric eyes, scenery, gradient background, detailed background, pale hair, silver hair, white hair, grey hair, lavender hair, blond hair, cropped, out of frame, close-up, cut off feet, cut off head, kneeling, sitting, crouching, white blobs, thick painting, brush strokes, messy lines, worst quality, low quality, low score, bad score, average score, chromatic aberration",
+    "clip": [
+     "1",
+     1
+    ]
+   }
+  },
+  "4": {
+   "class_type": "EmptyLatentImage",
+   "inputs": {
+    "width": 768,
+    "height": 768,
+    "batch_size": 1
+   }
+  },
+  "ipa_style_img": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "v18_ref_pixel.png"
+   }
+  },
+  "ipa_style_ip": {
+   "class_type": "IPAdapterModelLoader",
+   "inputs": {
+    "ipadapter_file": "ip-adapter-plus_sdxl_vit-h.safetensors"
+   }
+  },
+  "ipa_style_cv": {
+   "class_type": "CLIPVisionLoader",
+   "inputs": {
+    "clip_name": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"
+   }
+  },
+  "ipa_style_node": {
+   "class_type": "IPAdapterAdvanced",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "ipadapter": [
+     "ipa_style_ip",
+     0
+    ],
+    "image": [
+     "ipa_style_img",
+     0
+    ],
+    "weight": 0.5,
+    "weight_type": "style transfer",
+    "combine_embeds": "concat",
+    "start_at": 0.0,
+    "end_at": 0.85,
+    "embeds_scaling": "V only",
+    "clip_vision": [
+     "ipa_style_cv",
+     0
+    ]
+   }
+  },
+  "ipa_char_img": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "v18_ref_front.png"
+   }
+  },
+  "ipa_char_ip": {
+   "class_type": "IPAdapterModelLoader",
+   "inputs": {
+    "ipadapter_file": "ip-adapter-plus_sdxl_vit-h.safetensors"
+   }
+  },
+  "ipa_char_cv": {
+   "class_type": "CLIPVisionLoader",
+   "inputs": {
+    "clip_name": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"
+   }
+  },
+  "ipa_char_node": {
+   "class_type": "IPAdapterAdvanced",
+   "inputs": {
+    "model": [
+     "ipa_style_node",
+     0
+    ],
+    "ipadapter": [
+     "ipa_char_ip",
+     0
+    ],
+    "image": [
+     "ipa_char_img",
+     0
+    ],
+    "weight": 0.8,
+    "weight_type": "linear",
+    "combine_embeds": "concat",
+    "start_at": 0.0,
+    "end_at": 1.0,
+    "embeds_scaling": "V only",
+    "clip_vision": [
+     "ipa_char_cv",
+     0
+    ]
+   }
+  },
+  "5": {
+   "class_type": "KSampler",
+   "inputs": {
+    "seed": 180190,
+    "steps": 30,
+    "cfg": 5.5,
+    "sampler_name": "euler_ancestral",
+    "scheduler": "normal",
+    "denoise": 1.0,
+    "model": [
+     "ipa_char_node",
+     0
+    ],
+    "positive": [
+     "2",
+     0
+    ],
+    "negative": [
+     "3",
+     0
+    ],
+    "latent_image": [
+     "4",
+     0
+    ]
+   }
+  },
+  "6": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "5",
+     0
+    ],
+    "vae": [
+     "1",
+     2
+    ]
+   }
+  },
+  "7": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "filename_prefix": "v18/fallen_180190",
+    "images": [
+     "6",
+     0
+    ]
+   }
+  }
+ },
+ "meta": {
+  "created": "2026-11-09 21:43:34",
+  "host": "http://127.0.0.1:8188",
+  "note": "API-format workflow for the local ComfyUI; run tools/comfy_v18/gen_v18.py to replay"
+ }
+}

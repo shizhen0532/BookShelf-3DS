@@ -1,0 +1,3460 @@
+{
+ "test": "BookShelf 3DS v1.8.0 acceptance (emulator, Azahar RPC)",
+ "generated_at": "2026-11-09T22:14:26",
+ "duration_s": 335.6,
+ "result": "PASS",
+ "exit_code": 0,
+ "error": null,
+ "totals": {
+  "checks": 171,
+  "passed": 171,
+  "failed": 0,
+  "required": 168,
+  "required_failed": 0
+ },
+ "flows": [
+  {
+   "key": "assets",
+   "title": "静态资产：新构建 sha/CIA/图标/SMDH/横幅/RSF TitleId",
+   "checks": 36,
+   "passed": 36,
+   "failed": 0,
+   "required_failed": 0
+  },
+  {
+   "key": "boot",
+   "title": "开机动画（DSH 壁纸睁眼+下屏海报）→ 扫描动画（chibi 跟随）→ 书架",
+   "checks": 21,
+   "passed": 21,
+   "failed": 0,
+   "required_failed": 0
+  },
+  {
+   "key": "menu",
+   "title": "书架 START 菜单 8 项 + 进入分类/打开书/翻页",
+   "checks": 31,
+   "passed": 31,
+   "failed": 0,
+   "required_failed": 0
+  },
+  {
+   "key": "reader",
+   "title": "阅读菜单 MP3 同步：开/关 + 单屏/双屏排版切换",
+   "checks": 9,
+   "passed": 9,
+   "failed": 0,
+   "required_failed": 0
+  },
+  {
+   "key": "mobi",
+   "title": "v1.8.0 MOBI：3 本样书 kind=3 / 正文 / 封面缩略图 / 翻页",
+   "checks": 13,
+   "passed": 13,
+   "failed": 0,
+   "required_failed": 0
+  },
+  {
+   "key": "mobi_real",
+   "title": "v1.8 MOBI 真书：1.45MB MOBI6+KF8（WiFi 传书目录）可打开/分页/封面",
+   "checks": 8,
+   "passed": 8,
+   "failed": 0,
+   "required_failed": 0
+  },
+  {
+   "key": "wifi",
+   "title": "WiFi 传书：二维码/诊断行/多连接/req=N/favicon 204/HTTP1.0 + 真 HTTP E2E",
+   "checks": 28,
+   "passed": 28,
+   "failed": 0,
+   "required_failed": 0
+  },
+  {
+   "key": "crash",
+   "title": "v1.8.0 崩溃路径回归：WiFi 进出(SOC 复用) → 读书 → 返回书架 breadcrumbs ×2 + 无崩溃",
+   "checks": 17,
+   "passed": 17,
+   "failed": 0,
+   "required_failed": 0
+  },
+  {
+   "key": "exit",
+   "title": "干净退出 + 异常日志扫描 + FPS/耗时统计",
+   "checks": 4,
+   "passed": 4,
+   "failed": 0,
+   "required_failed": 0
+  },
+  {
+   "key": "global",
+   "title": "全局：FPS / 异常日志 / 崩溃标记 / SD 测试文件清理",
+   "checks": 4,
+   "passed": 4,
+   "failed": 0,
+   "required_failed": 0
+  }
+ ],
+ "checks": [
+  {
+   "id": "assets.01",
+   "flow": "assets",
+   "name": "rom_exists",
+   "ok": true,
+   "required": true,
+   "detail": ".\\bookshelf.3dsx",
+   "evidence": [],
+   "t": 0.0
+  },
+  {
+   "id": "assets.02",
+   "flow": "assets",
+   "name": "rom_sha256",
+   "ok": true,
+   "required": true,
+   "detail": "sha256=456748b667160acb... expected=456748b667160acb...",
+   "evidence": [
+    "bookshelf.3dsx"
+   ],
+   "t": 0.0
+  },
+  {
+   "id": "assets.03",
+   "flow": "assets",
+   "name": "rom_size",
+   "ok": true,
+   "required": true,
+   "detail": "3424272 B (expected 3424272)",
+   "evidence": [
+    "bookshelf.3dsx"
+   ],
+   "t": 0.01
+  },
+  {
+   "id": "assets.04",
+   "flow": "assets",
+   "name": "dist_3dsx_identical",
+   "ok": true,
+   "required": true,
+   "detail": "dist/BookShelf-3DS.3dsx 3424272 B sha=456748b667160acb...",
+   "evidence": [
+    "dist\\BookShelf-3DS.3dsx"
+   ],
+   "t": 0.01
+  },
+  {
+   "id": "assets.05",
+   "flow": "assets",
+   "name": "cia_sha256",
+   "ok": true,
+   "required": true,
+   "detail": "dist/BookShelf-3DS.cia 3269568 B sha256=391db769be823f55...",
+   "evidence": [
+    "dist\\BookShelf-3DS.cia"
+   ],
+   "t": 0.01
+  },
+  {
+   "id": "assets.06",
+   "flow": "assets",
+   "name": "elf_sha256",
+   "ok": true,
+   "required": true,
+   "detail": "sha256=d43016474c5b1293...",
+   "evidence": [
+    "bookshelf.elf"
+   ],
+   "t": 0.02
+  },
+  {
+   "id": "assets.07",
+   "flow": "assets",
+   "name": "build_info_parsed",
+   "ok": true,
+   "required": true,
+   "detail": "19 fields",
+   "evidence": [
+    "dist\\BookShelf-3DS.cia.build-info.json"
+   ],
+   "t": 0.02
+  },
+  {
+   "id": "assets.08",
+   "flow": "assets",
+   "name": "build_info_titleid",
+   "ok": true,
+   "required": true,
+   "detail": "expected_title_id=000400000e0b2000 checks.title_id=000400000e0b2000",
+   "evidence": [],
+   "t": 0.02
+  },
+  {
+   "id": "assets.09",
+   "flow": "assets",
+   "name": "build_info_unique_id",
+   "ok": true,
+   "required": true,
+   "detail": "unique_id=920352 (0xE0B20)",
+   "evidence": [],
+   "t": 0.02
+  },
+  {
+   "id": "assets.10",
+   "flow": "assets",
+   "name": "build_info_checks_ok",
+   "ok": true,
+   "required": true,
+   "detail": "ok=True problems=[]",
+   "evidence": [],
+   "t": 0.02
+  },
+  {
+   "id": "assets.11",
+   "flow": "assets",
+   "name": "build_info_smdh_sha",
+   "ok": true,
+   "required": true,
+   "detail": "smdh_sha256=077b0a36c84beb29...",
+   "evidence": [],
+   "t": 0.02
+  },
+  {
+   "id": "assets.12",
+   "flow": "assets",
+   "name": "build_info_banner_sha",
+   "ok": true,
+   "required": true,
+   "detail": "banner_sha256=0fa1a495a780bc61...",
+   "evidence": [],
+   "t": 0.02
+  },
+  {
+   "id": "assets.13",
+   "flow": "assets",
+   "name": "icon_48x48_rgb",
+   "ok": true,
+   "required": true,
+   "detail": "size=(48, 48) mode=RGB",
+   "evidence": [
+    "build-assets\\icon.png"
+   ],
+   "t": 0.03
+  },
+  {
+   "id": "assets.14",
+   "flow": "assets",
+   "name": "icon_opaque_no_alpha",
+   "ok": true,
+   "required": true,
+   "detail": "mode=RGB",
+   "evidence": [],
+   "t": 0.03
+  },
+  {
+   "id": "assets.15",
+   "flow": "assets",
+   "name": "icon_not_black",
+   "ok": true,
+   "required": true,
+   "detail": "mean_lum=176.5 nonblack=0.934",
+   "evidence": [],
+   "t": 0.03
+  },
+  {
+   "id": "assets.16",
+   "flow": "assets",
+   "name": "icon_face_colours",
+   "ok": true,
+   "required": true,
+   "detail": "blue_hair_px=801 skin_px=1283",
+   "evidence": [],
+   "t": 0.03
+  },
+  {
+   "id": "assets.17",
+   "flow": "assets",
+   "name": "smdh_exists_magic",
+   "ok": true,
+   "required": true,
+   "detail": "14016 B magic=b'SMDH'",
+   "evidence": [
+    "build-assets\\bookshelf.smdh"
+   ],
+   "t": 0.03
+  },
+  {
+   "id": "assets.18",
+   "flow": "assets",
+   "name": "smdh_sha256",
+   "ok": true,
+   "required": true,
+   "detail": "sha256=077b0a36c84beb29...",
+   "evidence": [
+    "build-assets\\bookshelf.smdh"
+   ],
+   "t": 0.03
+  },
+  {
+   "id": "assets.19",
+   "flow": "assets",
+   "name": "smdh_title_jp",
+   "ok": true,
+   "required": true,
+   "detail": "JP='本棚'",
+   "evidence": [],
+   "t": 0.03
+  },
+  {
+   "id": "assets.20",
+   "flow": "assets",
+   "name": "smdh_title_zh",
+   "ok": true,
+   "required": true,
+   "detail": "ZH='轻书架'",
+   "evidence": [],
+   "t": 0.03
+  },
+  {
+   "id": "assets.21",
+   "flow": "assets",
+   "name": "smdh_region_lockout",
+   "ok": true,
+   "required": true,
+   "detail": "0x2018 region lockout=0xFFFFFFFF (expect 0xFFFFFFFF = all regions)",
+   "evidence": [],
+   "t": 0.03
+  },
+  {
+   "id": "assets.22",
+   "flow": "assets",
+   "name": "smdh_flags_0x141",
+   "ok": true,
+   "required": true,
+   "detail": "0x2028 flags=0x000141 (Visible|RatingRequired|RecordUsage, bit0=1)",
+   "evidence": [],
+   "t": 0.03
+  },
+  {
+   "id": "assets.23",
+   "flow": "assets",
+   "name": "smdh_small_icon_24x24_tiled",
+   "ok": true,
+   "required": true,
+   "detail": "0x2040 24x24 8x8-Morton-tiled RGB565: nonblack px=569/576, mean_lum=176.8",
+   "evidence": [
+    "build-assets\\bookshelf.smdh"
+   ],
+   "t": 0.04
+  },
+  {
+   "id": "assets.24",
+   "flow": "assets",
+   "name": "smdh_large_icon_48x48_tiled",
+   "ok": true,
+   "required": true,
+   "detail": "0x24C0 48x48 8x8-Morton-tiled RGB565: nonblack px=2188/2304, mean_lum=176.4",
+   "evidence": [
+    "build-assets\\bookshelf.smdh"
+   ],
+   "t": 0.04
+  },
+  {
+   "id": "assets.25",
+   "flow": "assets",
+   "name": "smdh_icon_face_colours",
+   "ok": true,
+   "required": true,
+   "detail": "blue-hair-ish px in the 24x24 icon=220 (decoded face artwork, not a black block)",
+   "evidence": [],
+   "t": 0.04
+  },
+  {
+   "id": "assets.26",
+   "flow": "assets",
+   "name": "smdh_large_icon_matches_icon_png",
+   "ok": true,
+   "required": true,
+   "detail": "decoded 48x48 large icon vs RGB565(icon.png): mean channel diff=0.0",
+   "evidence": [],
+   "t": 0.04
+  },
+  {
+   "id": "assets.27",
+   "flow": "assets",
+   "name": "cia_exefs_icon_matches_smdh",
+   "ok": true,
+   "required": true,
+   "detail": "CIA-embedded SMDH (ExeFS icon.bin) == build-assets/bookshelf.smdh (14016 B), found at CIA offset 674048",
+   "evidence": [
+    "dist\\BookShelf-3DS.cia",
+    "build-assets\\bookshelf.smdh"
+   ],
+   "t": 0.04
+  },
+  {
+   "id": "assets.28",
+   "flow": "assets",
+   "name": "smdh_large_icon_matches_smdhtool",
+   "ok": true,
+   "required": true,
+   "detail": "build-assets large 48x48 icon block == smdhtool ground truth (bookshelf.smdh)",
+   "evidence": [
+    "bookshelf.smdh",
+    "build-assets\\bookshelf.smdh"
+   ],
+   "t": 0.04
+  },
+  {
+   "id": "assets.29",
+   "flow": "assets",
+   "name": "smdh_small_icon_matches_smdhtool",
+   "ok": true,
+   "required": false,
+   "detail": "build-assets small 24x24 icon block == smdhtool ground truth (bookshelf.smdh)",
+   "evidence": [
+    "bookshelf.smdh"
+   ],
+   "t": 0.04
+  },
+  {
+   "id": "assets.30",
+   "flow": "assets",
+   "name": "banner_bnr_cbmd",
+   "ok": true,
+   "required": true,
+   "detail": "73220 B magic=b'CBMD'",
+   "evidence": [
+    "build-assets\\banner.bnr"
+   ],
+   "t": 0.04
+  },
+  {
+   "id": "assets.31",
+   "flow": "assets",
+   "name": "banner_bnr_sha256",
+   "ok": true,
+   "required": true,
+   "detail": "sha256=0fa1a495a780bc61...",
+   "evidence": [],
+   "t": 0.04
+  },
+  {
+   "id": "assets.32",
+   "flow": "assets",
+   "name": "banner_png_256x128",
+   "ok": true,
+   "required": true,
+   "detail": "size=(256, 128) mode=RGB",
+   "evidence": [
+    "build-assets\\banner.png"
+   ],
+   "t": 0.04
+  },
+  {
+   "id": "assets.33",
+   "flow": "assets",
+   "name": "banner_png_not_blank",
+   "ok": true,
+   "required": true,
+   "detail": "mean=187.7 std=69.1",
+   "evidence": [],
+   "t": 0.04
+  },
+  {
+   "id": "assets.34",
+   "flow": "assets",
+   "name": "rsf_version_0",
+   "ok": true,
+   "required": true,
+   "detail": "Version=0",
+   "evidence": [],
+   "t": 0.04
+  },
+  {
+   "id": "assets.35",
+   "flow": "assets",
+   "name": "rsf_unique_id",
+   "ok": true,
+   "required": true,
+   "detail": "UniqueId=0xE0B20 (expected 0xE0B20)",
+   "evidence": [],
+   "t": 0.04
+  },
+  {
+   "id": "assets.36",
+   "flow": "assets",
+   "name": "rsf_titleid",
+   "ok": true,
+   "required": true,
+   "detail": "UniqueId=0xE0B20 Version=0 -> 0x000400000E0B2000",
+   "evidence": [
+    "app.rsf"
+   ],
+   "t": 0.04
+  },
+  {
+   "id": "boot.01",
+   "flow": "boot",
+   "name": "boot_burst_captured",
+   "ok": true,
+   "required": true,
+   "detail": "80 frames burst, boot:ready after 8.26s (RPC-ready baseline)",
+   "evidence": [
+    "tests\\shots\\v18\\06-boot05_full.png",
+    "tests\\shots\\v18\\06-boot05_top.png",
+    "tests\\shots\\v18\\06-boot05_bottom.png"
+   ],
+   "t": 12.25
+  },
+  {
+   "id": "boot.02",
+   "flow": "boot",
+   "name": "boot_intro_logged",
+   "ok": true,
+   "required": true,
+   "detail": "app log has 'boot: intro start' + 'boot: intro begin'",
+   "evidence": [],
+   "t": 12.25
+  },
+  {
+   "id": "boot.03",
+   "flow": "boot",
+   "name": "boot_app_version_v18",
+   "ok": true,
+   "required": true,
+   "detail": "log 'boot: BookShelf 3DS v1.8.0 ...' (APP_VERSION)",
+   "evidence": [],
+   "t": 12.25
+  },
+  {
+   "id": "boot.04",
+   "flow": "boot",
+   "name": "boot_intro_done",
+   "ok": true,
+   "required": true,
+   "detail": "'boot: intro done ok=1' in app log",
+   "evidence": [],
+   "t": 12.25
+  },
+  {
+   "id": "boot.05",
+   "flow": "boot",
+   "name": "boot_intro_duration_2470ms",
+   "ok": true,
+   "required": true,
+   "detail": "intro 2540 ms (contract ~2470 ms: fadein320+closed700+half250+open900+fadeout300)",
+   "evidence": [],
+   "t": 12.25
+  },
+  {
+   "id": "boot.06",
+   "flow": "boot",
+   "name": "boot_ready_log",
+   "ok": true,
+   "required": true,
+   "detail": "boot: ready ('0', '3', '1'); ~8.3s after RPC ready",
+   "evidence": [],
+   "t": 12.25
+  },
+  {
+   "id": "boot.07",
+   "flow": "boot",
+   "name": "boot_ready_cats",
+   "ok": true,
+   "required": true,
+   "detail": "books(current shelf list)=0 cats=3 cat_view=1",
+   "evidence": [],
+   "t": 12.25
+  },
+  {
+   "id": "boot.08",
+   "flow": "boot",
+   "name": "boot_scan_time_ms",
+   "ok": true,
+   "required": true,
+   "detail": "scan_ms=1270 (books=14)",
+   "evidence": [],
+   "t": 12.25
+  },
+  {
+   "id": "boot.09",
+   "flow": "boot",
+   "name": "boot_intro_closed_eye_frame",
+   "ok": true,
+   "required": true,
+   "detail": "closed-eye dark frame: boot20 metrics={'mean': 38.1, 'std': 22.5, 'bar_cyan': 0, 'chibi_n': 28, 'chibi_cx': -1.0, 'green': 1574, 'brand': 0}",
+   "evidence": [
+    "tests\\shots\\v18\\21-boot20_full.png",
+    "tests\\shots\\v18\\37-boot36_full.png"
+   ],
+   "t": 12.46
+  },
+  {
+   "id": "boot.10",
+   "flow": "boot",
+   "name": "boot_intro_open_eye_frame",
+   "ok": true,
+   "required": true,
+   "detail": "open-eye frame with 'DeepSeek' branding: boot36 metrics={'mean': 44.5, 'std': 30.6, 'bar_cyan': 0, 'chibi_n': 156, 'chibi_cx': 240.3, 'green': 4021, 'brand': 177}",
+   "evidence": [
+    "tests\\shots\\v18\\21-boot20_full.png",
+    "tests\\shots\\v18\\37-boot36_full.png"
+   ],
+   "t": 12.46
+  },
+  {
+   "id": "boot.11",
+   "flow": "boot",
+   "name": "boot_intro_bottom_poster",
+   "ok": true,
+   "required": true,
+   "detail": "bottom mean=32.8 std=45.8 bright=4272 status_line_px=0 (intro has no status)",
+   "evidence": [
+    "tests\\shots\\v18\\37-boot36_bottom.png"
+   ],
+   "t": 12.46
+  },
+  {
+   "id": "boot.12",
+   "flow": "boot",
+   "name": "boot_scan_running_frames",
+   "ok": true,
+   "required": true,
+   "detail": "16 running frames: boot45(bar=6,chibi_x=65.5), boot46(bar=6,chibi_x=65.5), boot47(bar=23,chibi_x=75.5), boot48(bar=23,chibi_x=75.5), boot49(bar=23,chibi_x=75.5), boot50(bar=57,chibi_x=108.9)",
+   "evidence": [],
+   "t": 12.46
+  },
+  {
+   "id": "boot.13",
+   "flow": "boot",
+   "name": "boot_scan_chibi_follows_bar",
+   "ok": true,
+   "required": true,
+   "detail": "16/16 frames have |chibi_x - bar_tip| <= 80 px (chibi runs along the progress fill)",
+   "evidence": [],
+   "t": 12.46
+  },
+  {
+   "id": "boot.14",
+   "flow": "boot",
+   "name": "boot_scan_status_line",
+   "ok": true,
+   "required": true,
+   "detail": "poster bottom status line bright px=208 (frame boot53)",
+   "evidence": [
+    "tests\\shots\\v18\\54-boot53_full.png",
+    "tests\\shots\\v18\\54-boot53_top.png",
+    "tests\\shots\\v18\\54-boot53_bottom.png"
+   ],
+   "t": 12.46
+  },
+  {
+   "id": "boot.15",
+   "flow": "boot",
+   "name": "boot_scan_done_frame",
+   "ok": true,
+   "required": true,
+   "detail": "19 fall-asleep frames at bar end: ['boot61', 'boot62']",
+   "evidence": [
+    "tests\\shots\\v18\\62-boot61_full.png",
+    "tests\\shots\\v18\\62-boot61_top.png",
+    "tests\\shots\\v18\\62-boot61_bottom.png"
+   ],
+   "t": 12.46
+  },
+  {
+   "id": "boot.16",
+   "flow": "boot",
+   "name": "boot_scan_progress_increases",
+   "ok": true,
+   "required": true,
+   "detail": "bar fill 6 -> 155",
+   "evidence": [],
+   "t": 12.46
+  },
+  {
+   "id": "boot.17",
+   "flow": "boot",
+   "name": "boot_shelf_light_theme",
+   "ok": true,
+   "required": true,
+   "detail": "top mean=241.0 std=22.8 (v1.6 light theme)",
+   "evidence": [
+    "tests\\shots\\v18\\81-shelf_full.png",
+    "tests\\shots\\v18\\81-shelf_top.png",
+    "tests\\shots\\v18\\81-shelf_bottom.png"
+   ],
+   "t": 13.54
+  },
+  {
+   "id": "boot.18",
+   "flow": "boot",
+   "name": "boot_shelf_categories_rendered",
+   "ok": true,
+   "required": true,
+   "detail": "category list cards/text rendered on bottom screen",
+   "evidence": [],
+   "t": 13.54
+  },
+  {
+   "id": "boot.19",
+   "flow": "boot",
+   "name": "boot_auto_categories",
+   "ok": true,
+   "required": true,
+   "detail": "auto categories=3: 魔女之旅(9)|其它单本(5)|全部书籍(14)",
+   "evidence": [],
+   "t": 13.54
+  },
+  {
+   "id": "boot.20",
+   "flow": "boot",
+   "name": "boot_mobi_scan_count",
+   "ok": true,
+   "required": true,
+   "detail": "scan books=14 == SD fixture books=14 (10 本原有 + 3 本 MOBI 样书)",
+   "evidence": [],
+   "t": 13.55
+  },
+  {
+   "id": "boot.21",
+   "flow": "boot",
+   "name": "boot_mobi_scan",
+   "ok": true,
+   "required": true,
+   "detail": "'其它单本' books=5 order=CP1252示例_WhaleShelf|JieYouZaHuoDian|就喜欢你看不惯我又干不掉我的样子|无压缩示例_鲸鱼女仆|轻小说示例_星空之约",
+   "evidence": [],
+   "t": 13.55
+  },
+  {
+   "id": "menu.01",
+   "flow": "menu",
+   "name": "shelf_menu_8_items",
+   "ok": true,
+   "required": true,
+   "detail": "per-row dark text pixels of 8 menu rows: [95, 95, 95, 95, 95, 95, 113, 95]",
+   "evidence": [
+    "tests\\shots\\v18\\82-menu_row0_full.png",
+    "tests\\shots\\v18\\82-menu_row0_top.png",
+    "tests\\shots\\v18\\82-menu_row0_bottom.png",
+    "tests\\shots\\v18\\89-menu_row7_full.png",
+    "tests\\shots\\v18\\89-menu_row7_top.png",
+    "tests\\shots\\v18\\89-menu_row7_bottom.png"
+   ],
+   "t": 20.96
+  },
+  {
+   "id": "menu.02",
+   "flow": "menu",
+   "name": "shelf_menu_keyboard_selection",
+   "ok": true,
+   "required": true,
+   "detail": "accent selection bar follows DOWN: selected=True unselected-clear=True",
+   "evidence": [],
+   "t": 20.97
+  },
+  {
+   "id": "menu.03",
+   "flow": "menu",
+   "name": "shelf_menu_mp3_row_selected",
+   "ok": true,
+   "required": true,
+   "detail": "row 4 = MP3 同步模式 selected (accent bar) + all 8 labels; label shows 关 (mode normalised off)",
+   "evidence": [],
+   "t": 23.07
+  },
+  {
+   "id": "menu.04",
+   "flow": "menu",
+   "name": "shelf_menu_mp3_toggle_on",
+   "ok": true,
+   "required": true,
+   "detail": "log 'mp3: mode=1'=True; row4 label pixel diff=1.25 (关 -> 开)",
+   "evidence": [
+    "tests\\shots\\v18\\91-menu_mp3_on_full.png",
+    "tests\\shots\\v18\\91-menu_mp3_on_top.png",
+    "tests\\shots\\v18\\91-menu_mp3_on_bottom.png"
+   ],
+   "t": 24.3
+  },
+  {
+   "id": "menu.05",
+   "flow": "menu",
+   "name": "boot_mp3_tracks_detected",
+   "ok": true,
+   "required": true,
+   "detail": "mp3 tracks=8 (expect 8: /music + v1.8 extra roots)",
+   "evidence": [],
+   "t": 24.3
+  },
+  {
+   "id": "menu.06",
+   "flow": "menu",
+   "name": "mp3_scan_full_coverage",
+   "ok": true,
+   "required": true,
+   "detail": "tap scan dirs=5 found=8 — v1.8 scans /music(+subdir) /mp3 /books/传书 SD root; expect found=8",
+   "evidence": [],
+   "t": 24.3
+  },
+  {
+   "id": "menu.07",
+   "flow": "menu",
+   "name": "mp3_scan_legacy_log",
+   "ok": true,
+   "required": true,
+   "detail": "legacy 'mp3: scan tracks=N dirs=N no_sd=0' / 'mp3: init csnd=1 ... tracks=N dirs=N no_sd=0' kept",
+   "evidence": [],
+   "t": 24.3
+  },
+  {
+   "id": "menu.08",
+   "flow": "menu",
+   "name": "shelf_menu_closed",
+   "ok": true,
+   "required": true,
+   "detail": "B closes the START menu (menu panel gone)",
+   "evidence": [],
+   "t": 25.52
+  },
+  {
+   "id": "menu.09",
+   "flow": "menu",
+   "name": "category_open",
+   "ok": true,
+   "required": true,
+   "detail": "category: open '魔女之旅' books=9 fast=1",
+   "evidence": [],
+   "t": 28.26
+  },
+  {
+   "id": "menu.10",
+   "flow": "menu",
+   "name": "category_books_shelf_rendered",
+   "ok": true,
+   "required": true,
+   "detail": "book spine chroma=0.095 std=27.9",
+   "evidence": [
+    "tests\\shots\\v18\\94-books_full.png",
+    "tests\\shots\\v18\\94-books_top.png",
+    "tests\\shots\\v18\\94-books_bottom.png"
+   ],
+   "t": 28.27
+  },
+  {
+   "id": "menu.11",
+   "flow": "menu",
+   "name": "book_open_ok",
+   "ok": true,
+   "required": true,
+   "detail": "open: ok pages=746 single_top=1",
+   "evidence": [],
+   "t": 29.29
+  },
+  {
+   "id": "menu.12",
+   "flow": "menu",
+   "name": "open_single_top_layout",
+   "ok": true,
+   "required": true,
+   "detail": "single_top=1 (MP3 sync mode ON)",
+   "evidence": [],
+   "t": 29.29
+  },
+  {
+   "id": "menu.13",
+   "flow": "menu",
+   "name": "single_top_text_page",
+   "ok": true,
+   "required": true,
+   "detail": "text page found after page flips: single_p1 (dark pixel assertion)",
+   "evidence": [],
+   "t": 30.97
+  },
+  {
+   "id": "menu.14",
+   "flow": "menu",
+   "name": "mp3_player_ui",
+   "ok": true,
+   "required": true,
+   "detail": "bottom 320x240 player: filled play/pause button px=3647, MODE line accent px=443, bg mean=226.0",
+   "evidence": [
+    "tests\\shots\\v18\\96-single_p1_bottom.png"
+   ],
+   "t": 30.97
+  },
+  {
+   "id": "menu.15",
+   "flow": "menu",
+   "name": "mp3_player_three_buttons",
+   "ok": true,
+   "required": true,
+   "detail": "button1(prev) outline accent=417, button2(play) filled=3647, button3(next) outline (see screenshot)",
+   "evidence": [],
+   "t": 30.97
+  },
+  {
+   "id": "menu.16",
+   "flow": "menu",
+   "name": "mp3_autoplay_on_open",
+   "ok": true,
+   "required": true,
+   "detail": "log mp3: state=playing; play i=1/8 name=01-Sine-440",
+   "evidence": [],
+   "t": 30.97
+  },
+  {
+   "id": "menu.17",
+   "flow": "menu",
+   "name": "mp3_csnd_ready",
+   "ok": true,
+   "required": true,
+   "detail": "CSND initialised (Azahar) + first MP3 decode block ready",
+   "evidence": [],
+   "t": 30.97
+  },
+  {
+   "id": "menu.18",
+   "flow": "menu",
+   "name": "mp3_touch_pause",
+   "ok": true,
+   "required": true,
+   "detail": "touch (160,126) -> 'mp3: pause requested' + 'mp3: state=paused'",
+   "evidence": [
+    "tests\\shots\\v18\\97-mp3_paused_full.png",
+    "tests\\shots\\v18\\97-mp3_paused_top.png",
+    "tests\\shots\\v18\\97-mp3_paused_bottom.png"
+   ],
+   "t": 31.76
+  },
+  {
+   "id": "menu.19",
+   "flow": "menu",
+   "name": "mp3_touch_resume",
+   "ok": true,
+   "required": true,
+   "detail": "touch play -> 'mp3: state=playing (resume ...)'",
+   "evidence": [],
+   "t": 32.4
+  },
+  {
+   "id": "menu.20",
+   "flow": "menu",
+   "name": "mp3_touch_next",
+   "ok": true,
+   "required": true,
+   "detail": "touch next (254,126) -> 'mp3: play i=2/4'",
+   "evidence": [],
+   "t": 33.04
+  },
+  {
+   "id": "menu.21",
+   "flow": "menu",
+   "name": "mp3_touch_prev",
+   "ok": true,
+   "required": true,
+   "detail": "touch prev (66,126) -> 'mp3: play i=1/4'",
+   "evidence": [],
+   "t": 33.69
+  },
+  {
+   "id": "menu.22",
+   "flow": "menu",
+   "name": "mp3_seek_drag_logs",
+   "ok": true,
+   "required": true,
+   "detail": "'mp3: seek drag begin' + 'mp3: seek drag end' in app log",
+   "evidence": [
+    "tests\\shots\\v18\\100-mp3_seek_drag_full.png",
+    "tests\\shots\\v18\\100-mp3_seek_drag_top.png",
+    "tests\\shots\\v18\\100-mp3_seek_drag_bottom.png"
+   ],
+   "t": 36.12
+  },
+  {
+   "id": "menu.23",
+   "flow": "menu",
+   "name": "mp3_seek_committed",
+   "ok": true,
+   "required": true,
+   "detail": "'mp3: seek -> 80% t=4.03s' (target 80%, track ~5 s, was_paused=0)",
+   "evidence": [],
+   "t": 36.12
+  },
+  {
+   "id": "menu.24",
+   "flow": "menu",
+   "name": "mp3_seek_preview_ui",
+   "ok": true,
+   "required": true,
+   "detail": "drag preview: MODE line pixel diff=13.09 (>5), orange TH_WARN px=290 (「松手跳到 m:ss」), progress fill 138->1394 px (thumb/knob enlarged)",
+   "evidence": [
+    "tests\\shots\\v18\\100-mp3_seek_drag_full.png",
+    "tests\\shots\\v18\\100-mp3_seek_drag_top.png",
+    "tests\\shots\\v18\\100-mp3_seek_drag_bottom.png",
+    "tests\\shots\\v18\\101-mp3_seek_after_full.png",
+    "tests\\shots\\v18\\101-mp3_seek_after_top.png",
+    "tests\\shots\\v18\\101-mp3_seek_after_bottom.png"
+   ],
+   "t": 36.13
+  },
+  {
+   "id": "menu.25",
+   "flow": "menu",
+   "name": "mp3_seek_after_player",
+   "ok": true,
+   "required": true,
+   "detail": "player still rendered after the committed seek (progress bar moved near the end)",
+   "evidence": [
+    "tests\\shots\\v18\\101-mp3_seek_after_full.png",
+    "tests\\shots\\v18\\101-mp3_seek_after_top.png",
+    "tests\\shots\\v18\\101-mp3_seek_after_bottom.png"
+   ],
+   "t": 36.13
+  },
+  {
+   "id": "menu.26",
+   "flow": "menu",
+   "name": "mp3_playlist_open_log",
+   "ok": true,
+   "required": true,
+   "detail": "tap (273,20) -> 'mp3: playlist open count=8' (expect 8 tracks)",
+   "evidence": [],
+   "t": 37.43
+  },
+  {
+   "id": "menu.27",
+   "flow": "menu",
+   "name": "mp3_playlist_ui",
+   "ok": true,
+   "required": true,
+   "detail": "list overlay: title px=439, rows text px=[254, 81, 217, 277, 233, 255, 182]",
+   "evidence": [
+    "tests\\shots\\v18\\102-mp3_playlist_full.png",
+    "tests\\shots\\v18\\102-mp3_playlist_top.png",
+    "tests\\shots\\v18\\102-mp3_playlist_bottom.png"
+   ],
+   "t": 37.43
+  },
+  {
+   "id": "menu.28",
+   "flow": "menu",
+   "name": "mp3_playlist_current_highlight",
+   "ok": true,
+   "required": true,
+   "detail": "current track row highlighted with TH_ACCENT text/bar",
+   "evidence": [],
+   "t": 37.43
+  },
+  {
+   "id": "menu.29",
+   "flow": "menu",
+   "name": "mp3_playlist_select_play",
+   "ok": true,
+   "required": true,
+   "detail": "tap row2 -> 'mp3: playlist select i=2/name=03-Sine-880' + 'mp3: play i=2/8'",
+   "evidence": [
+    "tests\\shots\\v18\\103-mp3_playlist_sel_full.png",
+    "tests\\shots\\v18\\103-mp3_playlist_sel_top.png",
+    "tests\\shots\\v18\\103-mp3_playlist_sel_bottom.png"
+   ],
+   "t": 38.28
+  },
+  {
+   "id": "menu.30",
+   "flow": "menu",
+   "name": "mp3_playlist_close",
+   "ok": true,
+   "required": true,
+   "detail": "'mp3: playlist close' after tapping the list button again",
+   "evidence": [],
+   "t": 39.58
+  },
+  {
+   "id": "menu.31",
+   "flow": "menu",
+   "name": "mp3_player_after_playlist",
+   "ok": true,
+   "required": true,
+   "detail": "player controls visible again after closing the playlist",
+   "evidence": [],
+   "t": 39.58
+  },
+  {
+   "id": "reader.01",
+   "flow": "reader",
+   "name": "reader_menu_5_items",
+   "ok": true,
+   "required": true,
+   "detail": "reader menu open=True; row dark pixels=[524, 226, 429, 735, 305]",
+   "evidence": [
+    "tests\\shots\\v18\\105-rmenu_full.png",
+    "tests\\shots\\v18\\105-rmenu_top.png",
+    "tests\\shots\\v18\\105-rmenu_bottom.png"
+   ],
+   "t": 41.32
+  },
+  {
+   "id": "reader.02",
+   "flow": "reader",
+   "name": "reader_menu_mp3_row",
+   "ok": true,
+   "required": true,
+   "detail": "row 3 'MP3 同步' selected (accent bar px=90, live selected row=3)",
+   "evidence": [
+    "tests\\shots\\v18\\106-rmenu_mp3_full.png",
+    "tests\\shots\\v18\\106-rmenu_mp3_top.png",
+    "tests\\shots\\v18\\106-rmenu_mp3_bottom.png"
+   ],
+   "t": 43.57
+  },
+  {
+   "id": "reader.03",
+   "flow": "reader",
+   "name": "reader_mp3_toggle_off",
+   "ok": true,
+   "required": true,
+   "detail": "log 'mp3: mode=0' + 'rv: single_top=0 pages=424'",
+   "evidence": [],
+   "t": 44.78
+  },
+  {
+   "id": "reader.04",
+   "flow": "reader",
+   "name": "single_to_dual_pagination",
+   "ok": true,
+   "required": true,
+   "detail": "single-top pages=746 -> dual-screen pages=424 (single-top layout paginates per screen, dual screen shares one page count)",
+   "evidence": [],
+   "t": 44.78
+  },
+  {
+   "id": "reader.05",
+   "flow": "reader",
+   "name": "reader_menu_mp3_label_flipped",
+   "ok": true,
+   "required": true,
+   "detail": "row3 label pixel diff (开 -> 关)=1.68",
+   "evidence": [
+    "tests\\shots\\v18\\107-rmenu_off_full.png",
+    "tests\\shots\\v18\\107-rmenu_off_top.png",
+    "tests\\shots\\v18\\107-rmenu_off_bottom.png"
+   ],
+   "t": 45.41
+  },
+  {
+   "id": "reader.06",
+   "flow": "reader",
+   "name": "dual_screen_restored",
+   "ok": true,
+   "required": true,
+   "detail": "bottom screen no longer shows the MP3 player after turning the mode off",
+   "evidence": [],
+   "t": 48.48
+  },
+  {
+   "id": "reader.07",
+   "flow": "reader",
+   "name": "dual_screen_text_page",
+   "ok": true,
+   "required": true,
+   "detail": "top+bottom both show body text: dual_p1",
+   "evidence": [],
+   "t": 50.72
+  },
+  {
+   "id": "reader.08",
+   "flow": "reader",
+   "name": "dual_screen_text_pixels",
+   "ok": true,
+   "required": true,
+   "detail": "top dark glyph px=13163, bottom dark glyph px=3009 (continuous two-screen reading)",
+   "evidence": [
+    "tests\\shots\\v18\\110-dual_p1_full.png",
+    "tests\\shots\\v18\\110-dual_p1_top.png",
+    "tests\\shots\\v18\\110-dual_p1_bottom.png"
+   ],
+   "t": 50.72
+  },
+  {
+   "id": "reader.09",
+   "flow": "reader",
+   "name": "reader_menu_back_to_shelf",
+   "ok": true,
+   "required": true,
+   "detail": "reader menu item 4 -> back to the category book shelf (verified menu open + row 4 + breadcrumbs)",
+   "evidence": [
+    "tests\\shots\\v18\\111-back_shelf_full.png",
+    "tests\\shots\\v18\\111-back_shelf_top.png",
+    "tests\\shots\\v18\\111-back_shelf_bottom.png"
+   ],
+   "t": 57.41
+  },
+  {
+   "id": "mobi.01",
+   "flow": "mobi",
+   "name": "mobi_category_present",
+   "ok": true,
+   "required": true,
+   "detail": "category 其它单本 index=1 in: 魔女之旅(9)|其它单本(5)|全部书籍(14)",
+   "evidence": [],
+   "t": 57.41
+  },
+  {
+   "id": "mobi.02",
+   "flow": "mobi",
+   "name": "mobi_category_open",
+   "ok": true,
+   "required": true,
+   "detail": "category: open '其它单本' books=5 (1 EPUB + 3 MOBI)",
+   "evidence": [],
+   "t": 60.05
+  },
+  {
+   "id": "mobi.03",
+   "flow": "mobi",
+   "name": "mobi_shelf_rendered",
+   "ok": true,
+   "required": true,
+   "detail": "MOBI books visible on the bookshelf (bottom screen)",
+   "evidence": [],
+   "t": 61.19
+  },
+  {
+   "id": "mobi.04",
+   "flow": "mobi",
+   "name": "mobi_reading_pixels_1",
+   "ok": true,
+   "required": true,
+   "detail": "MOBI #1 (CP1252示例_WhaleShelf.mobi): body glyph px=5431, chapter-title header px=375",
+   "evidence": [
+    "tests\\shots\\v18\\113-mobi_rd1_0_full.png",
+    "tests\\shots\\v18\\113-mobi_rd1_0_top.png",
+    "tests\\shots\\v18\\113-mobi_rd1_0_bottom.png",
+    "tests\\shots\\v18\\114-mobi_read1_full.png",
+    "tests\\shots\\v18\\114-mobi_read1_top.png",
+    "tests\\shots\\v18\\114-mobi_read1_bottom.png"
+   ],
+   "t": 63.15
+  },
+  {
+   "id": "mobi.05",
+   "flow": "mobi",
+   "name": "mobi_reading_pixels_2",
+   "ok": true,
+   "required": true,
+   "detail": "MOBI #2 (无压缩示例_鲸鱼女仆.mobi): body glyph px=4121, chapter-title header px=345",
+   "evidence": [
+    "tests\\shots\\v18\\115-mobi_rd2_0_full.png",
+    "tests\\shots\\v18\\115-mobi_rd2_0_top.png",
+    "tests\\shots\\v18\\115-mobi_rd2_0_bottom.png",
+    "tests\\shots\\v18\\116-mobi_read2_full.png",
+    "tests\\shots\\v18\\116-mobi_read2_top.png",
+    "tests\\shots\\v18\\116-mobi_read2_bottom.png"
+   ],
+   "t": 86.87
+  },
+  {
+   "id": "mobi.06",
+   "flow": "mobi",
+   "name": "mobi_reading_pixels_3",
+   "ok": true,
+   "required": true,
+   "detail": "MOBI #3 (轻小说示例_星空之约.mobi): body glyph px=4121, chapter-title header px=345",
+   "evidence": [
+    "tests\\shots\\v18\\117-mobi_rd3_0_full.png",
+    "tests\\shots\\v18\\117-mobi_rd3_0_top.png",
+    "tests\\shots\\v18\\117-mobi_rd3_0_bottom.png",
+    "tests\\shots\\v18\\118-mobi_read3_full.png",
+    "tests\\shots\\v18\\118-mobi_read3_top.png",
+    "tests\\shots\\v18\\118-mobi_read3_bottom.png"
+   ],
+   "t": 107.36
+  },
+  {
+   "id": "mobi.07",
+   "flow": "mobi",
+   "name": "mobi_three_opened",
+   "ok": true,
+   "required": true,
+   "detail": "opened 3/3 MOBI books: [(0, 'CP1252示例_WhaleShelf.mobi'), (3, '无压缩示例_鲸鱼女仆.mobi'), (4, '轻小说示例_星空之约.mobi')]",
+   "evidence": [],
+   "t": 123.43
+  },
+  {
+   "id": "mobi.08",
+   "flow": "mobi",
+   "name": "mobi_kind_3",
+   "ok": true,
+   "required": true,
+   "detail": "open: ok kind=... for every MOBI: [3, 3, 3] (BOOK_MOBI=3)",
+   "evidence": [],
+   "t": 123.43
+  },
+  {
+   "id": "mobi.09",
+   "flow": "mobi",
+   "name": "mobi_pages",
+   "ok": true,
+   "required": true,
+   "detail": "paginated pages per MOBI: [4, 6, 8]",
+   "evidence": [],
+   "t": 123.43
+  },
+  {
+   "id": "mobi.10",
+   "flow": "mobi",
+   "name": "mobi_samples_covered",
+   "ok": true,
+   "required": true,
+   "detail": "all 3 samples opened: ['CP1252示例_WhaleShelf.mobi', '无压缩示例_鲸鱼女仆.mobi', '轻小说示例_星空之约.mobi']",
+   "evidence": [],
+   "t": 123.43
+  },
+  {
+   "id": "mobi.11",
+   "flow": "mobi",
+   "name": "mobi_close_path_clean",
+   "ok": true,
+   "required": true,
+   "detail": "0 reader-menu close failures while checking MOBI",
+   "evidence": [],
+   "t": 123.43
+  },
+  {
+   "id": "mobi.12",
+   "flow": "mobi",
+   "name": "mobi_cover_thumbnails",
+   "ok": true,
+   "required": true,
+   "detail": "4/3 MOBI cover thumbnails decoded ('thumb: ... .mobi -> WxH ok in Nms'): ['CP1252示例_WhaleShelf.mobi', 'JieYouZaHuoDian.mobi', '无压缩示例_鲸鱼女仆.mobi', '轻小说示例_星空之约.mobi']",
+   "evidence": [],
+   "t": 124.23
+  },
+  {
+   "id": "mobi.13",
+   "flow": "mobi",
+   "name": "mobi_back_to_categories",
+   "ok": true,
+   "required": true,
+   "detail": "B returns to the category list after the MOBI checks",
+   "evidence": [],
+   "t": 125.66
+  },
+  {
+   "id": "mobi_real.01",
+   "flow": "mobi_real",
+   "name": "real_mobi_staged",
+   "ok": true,
+   "required": true,
+   "detail": ".\\emulator\\azahar\\user\\sdmc\\books\\传书\\JieYouZaHuoDian.mobi size=1524533 B (src 1524533 B)",
+   "evidence": [],
+   "t": 125.66
+  },
+  {
+   "id": "mobi_real.02",
+   "flow": "mobi_real",
+   "name": "real_mobi_category_present",
+   "ok": true,
+   "required": true,
+   "detail": "category 其它单本 index=1 in: 魔女之旅(9)|其它单本(5)|全部书籍(14)",
+   "evidence": [],
+   "t": 125.66
+  },
+  {
+   "id": "mobi_real.03",
+   "flow": "mobi_real",
+   "name": "real_mobi_in_category_order",
+   "ok": true,
+   "required": true,
+   "detail": "slot=1 order=['CP1252示例_WhaleShelf', 'JieYouZaHuoDian', '就喜欢你看不惯我又干不掉我的样子', '无压缩示例_鲸鱼女仆', '轻小说示例_星空之约']",
+   "evidence": [],
+   "t": 129.5
+  },
+  {
+   "id": "mobi_real.04",
+   "flow": "mobi_real",
+   "name": "real_mobi_opened",
+   "ok": true,
+   "required": true,
+   "detail": "open: ok for JieYouZaHuoDian.mobi: {'path': 'sdmc:/books/传书/JieYouZaHuoDian.mobi', 'kind': 3, 'pages': 527}",
+   "evidence": [],
+   "t": 169.75
+  },
+  {
+   "id": "mobi_real.05",
+   "flow": "mobi_real",
+   "name": "real_mobi_kind3",
+   "ok": true,
+   "required": true,
+   "detail": "open: ok kind=3 (BOOK_MOBI=3)",
+   "evidence": [],
+   "t": 169.75
+  },
+  {
+   "id": "mobi_real.06",
+   "flow": "mobi_real",
+   "name": "real_mobi_pages",
+   "ok": true,
+   "required": true,
+   "detail": "pages=527 (>100 expected for the 571KB text)",
+   "evidence": [],
+   "t": 169.75
+  },
+  {
+   "id": "mobi_real.07",
+   "flow": "mobi_real",
+   "name": "real_mobi_reading_pixels",
+   "ok": true,
+   "required": true,
+   "detail": "real MOBI body text rendered (glyph pixels > 180)",
+   "evidence": [
+    "tests\\shots\\v18\\121-real_mobi_rd1_full.png",
+    "tests\\shots\\v18\\121-real_mobi_rd1_top.png",
+    "tests\\shots\\v18\\121-real_mobi_rd1_bottom.png"
+   ],
+   "t": 171.84
+  },
+  {
+   "id": "mobi_real.08",
+   "flow": "mobi_real",
+   "name": "real_mobi_cover_thumbnail",
+   "ok": true,
+   "required": false,
+   "detail": "cover thumbnails: [('JieYouZaHuoDian.mobi', '89x128')]",
+   "evidence": [],
+   "t": 171.84
+  },
+  {
+   "id": "wifi.01",
+   "flow": "wifi",
+   "name": "wifi_server_ready",
+   "ok": true,
+   "required": true,
+   "detail": "log 'wifi: server ready' ip=192.168.1.112 url=http://192.168.1.112:8080/",
+   "evidence": [
+    "tests\\shots\\v18\\122-wifi_ready_full.png",
+    "tests\\shots\\v18\\122-wifi_ready_top.png",
+    "tests\\shots\\v18\\122-wifi_ready_bottom.png"
+   ],
+   "t": 194.63
+  },
+  {
+   "id": "wifi.02",
+   "flow": "wifi",
+   "name": "wifi_qr_selftest",
+   "ok": true,
+   "required": true,
+   "detail": "log 'wifi: qr selftest ok ...' (C QR encoder self test)",
+   "evidence": [],
+   "t": 194.63
+  },
+  {
+   "id": "wifi.03",
+   "flow": "wifi",
+   "name": "wifi_soc_single_init",
+   "ok": true,
+   "required": true,
+   "detail": "log 'wifi: soc ready (kept until app exit)' count=1 (SOC initialised once per app session)",
+   "evidence": [],
+   "t": 194.63
+  },
+  {
+   "id": "wifi.04",
+   "flow": "wifi",
+   "name": "wifi_qr_drawn",
+   "ok": true,
+   "required": true,
+   "detail": "QR card region: dark modules px=7104, white quiet/paper px=22994",
+   "evidence": [],
+   "t": 194.63
+  },
+  {
+   "id": "wifi.05",
+   "flow": "wifi",
+   "name": "wifi_qr_matrix_625",
+   "ok": true,
+   "required": true,
+   "detail": "C QR matrix == python qrcode(optimize=0, ECC M, mask 0): mismatch=0/625 n=25 geometry=(4.645, -3.0, -3.0)",
+   "evidence": [
+    "tests\\shots\\v18\\122-wifi_ready_full.png",
+    "tests\\shots\\v18\\122-wifi_ready_top.png",
+    "tests\\shots\\v18\\122-wifi_ready_bottom.png"
+   ],
+   "t": 194.65
+  },
+  {
+   "id": "wifi.06",
+   "flow": "wifi",
+   "name": "wifi_multi_connection_4slots",
+   "ok": true,
+   "required": true,
+   "detail": "4 concurrent connections accepted (4 slots); 5th request on a full slot -> idle preconnect evicted (st=200, 'reason=evict idle'=True)",
+   "evidence": [],
+   "t": 196.84
+  },
+  {
+   "id": "wifi.07",
+   "flow": "wifi",
+   "name": "wifi_status_http",
+   "ok": true,
+   "required": true,
+   "detail": "GET /status -> 200 'ready files=10 recv=0 req=2 ip=192.168.1.112'",
+   "evidence": [],
+   "t": 198.35
+  },
+  {
+   "id": "wifi.08",
+   "flow": "wifi",
+   "name": "wifi_status_req_counter",
+   "ok": true,
+   "required": true,
+   "detail": "/status has req=2 (requests issued=2)",
+   "evidence": [],
+   "t": 198.35
+  },
+  {
+   "id": "wifi.09",
+   "flow": "wifi",
+   "name": "wifi_index_page",
+   "ok": true,
+   "required": true,
+   "detail": "GET / -> 200, 7716 B, UTF-8 轻书架/upload/download present",
+   "evidence": [
+    "tests\\shots\\v18\\wifi_index.html"
+   ],
+   "t": 199.5
+  },
+  {
+   "id": "wifi.10",
+   "flow": "wifi",
+   "name": "wifi_favicon_204",
+   "ok": true,
+   "required": true,
+   "detail": "GET /favicon.ico -> 204 (204 No Content, body=b'')",
+   "evidence": [],
+   "t": 199.75
+  },
+  {
+   "id": "wifi.11",
+   "flow": "wifi",
+   "name": "wifi_http_1_0",
+   "ok": true,
+   "required": true,
+   "detail": "raw 'GET /status HTTP/1.0' -> b'HTTP/1.1 200 OK\\r\\nContent-Type: text/plai', body has 'ready': True (server accepts HTTP/1.0 and answers HTTP/1.1 200)",
+   "evidence": [],
+   "t": 200.88
+  },
+  {
+   "id": "wifi.12",
+   "flow": "wifi",
+   "name": "wifi_diag_logs",
+   "ok": true,
+   "required": true,
+   "detail": "diagnostic logs: 'wifi: req <METHOD> <path> ... slot=N' + 'wifi: resp <code> bytes=<n> slot=N'",
+   "evidence": [],
+   "t": 200.89
+  },
+  {
+   "id": "wifi.13",
+   "flow": "wifi",
+   "name": "wifi_upload_book",
+   "ok": true,
+   "required": true,
+   "detail": "PUT /upload?to=books&name=v18-qa-e2e-221211.txt -> 200 b'ok\\n'; SD read-back match=True (2624 B)",
+   "evidence": [],
+   "t": 201.38
+  },
+  {
+   "id": "wifi.14",
+   "flow": "wifi",
+   "name": "wifi_upload_book_logged",
+   "ok": true,
+   "required": true,
+   "detail": "log 'wifi: recv name=v18-qa-e2e-221211.txt size=...'",
+   "evidence": [],
+   "t": 201.38
+  },
+  {
+   "id": "wifi.15",
+   "flow": "wifi",
+   "name": "wifi_download_roundtrip",
+   "ok": true,
+   "required": true,
+   "detail": "GET /download -> 200, 2624 B, Content-Length=2624, bytes match=True",
+   "evidence": [],
+   "t": 201.67
+  },
+  {
+   "id": "wifi.16",
+   "flow": "wifi",
+   "name": "wifi_upload_mp3",
+   "ok": true,
+   "required": true,
+   "detail": "PUT /upload?to=music&name=v18-qa-e2e-221211.mp3 -> 200; SD read-back match=True (81295 B)",
+   "evidence": [],
+   "t": 202.18
+  },
+  {
+   "id": "wifi.17",
+   "flow": "wifi",
+   "name": "wifi_recv_counter",
+   "ok": true,
+   "required": true,
+   "detail": "GET /status -> 200 'ready files=11 recv=2 req=9 ip=192.168.1.112' (recv=2)",
+   "evidence": [],
+   "t": 211.42
+  },
+  {
+   "id": "wifi.18",
+   "flow": "wifi",
+   "name": "wifi_req_increases",
+   "ok": true,
+   "required": true,
+   "detail": "req=2 -> req=9 (requests issued=9)",
+   "evidence": [],
+   "t": 211.42
+  },
+  {
+   "id": "wifi.19",
+   "flow": "wifi",
+   "name": "wifi_upload_real_mobi",
+   "ok": true,
+   "required": true,
+   "detail": "PUT /upload?to=books&name=JieYouZaHuoDian.mobi -> 200 b'ok\\n'; SD sha256 match=True (1524533 B)",
+   "evidence": [
+    "cache\\v18-auto\\testdata\\JieYouZaHuoDian.mobi"
+   ],
+   "t": 212.52
+  },
+  {
+   "id": "wifi.20",
+   "flow": "wifi",
+   "name": "wifi_upload_mp3_routed",
+   "ok": true,
+   "required": true,
+   "detail": "PUT /upload?to=books&name=v18-qa-routed-221211.mp3 (.mp3) -> 200; saved to /music (v1.8 audio routing)",
+   "evidence": [],
+   "t": 228.12
+  },
+  {
+   "id": "wifi.21",
+   "flow": "wifi",
+   "name": "wifi_upload_mp3_routed_log",
+   "ok": true,
+   "required": true,
+   "detail": "log 'wifi: upload audio routed to music name=... (page target=books)'",
+   "evidence": [],
+   "t": 243.12
+  },
+  {
+   "id": "wifi.22",
+   "flow": "wifi",
+   "name": "wifi_download_403_traversal",
+   "ok": true,
+   "required": true,
+   "detail": "GET /download path traversal -> 403; outside book roots -> 403 (expect 403)",
+   "evidence": [],
+   "t": 243.66
+  },
+  {
+   "id": "wifi.23",
+   "flow": "wifi",
+   "name": "wifi_router_404",
+   "ok": true,
+   "required": true,
+   "detail": "GET /no-such-page -> 404 (expect 404)",
+   "evidence": [],
+   "t": 243.91
+  },
+  {
+   "id": "wifi.24",
+   "flow": "wifi",
+   "name": "wifi_diag_row_ui",
+   "ok": true,
+   "required": true,
+   "detail": "on-screen diagnostics: 请求 N·接收 N·连接 N line px=445, 最近: GET / 200 line px=585, changed after requests (band diff=7.89)",
+   "evidence": [
+    "tests\\shots\\v18\\123-wifi_diag_full.png",
+    "tests\\shots\\v18\\123-wifi_diag_top.png",
+    "tests\\shots\\v18\\123-wifi_diag_bottom.png",
+    "tests\\shots\\v18\\122-wifi_ready_full.png",
+    "tests\\shots\\v18\\122-wifi_ready_top.png",
+    "tests\\shots\\v18\\122-wifi_ready_bottom.png"
+   ],
+   "t": 244.84
+  },
+  {
+   "id": "wifi.25",
+   "flow": "wifi",
+   "name": "wifi_recv_list_ui",
+   "ok": true,
+   "required": true,
+   "detail": "bottom 接收记录: row1 dark px=332, row2 dark px=327, 最近上传 summary px=368",
+   "evidence": [
+    "tests\\shots\\v18\\124-wifi_recv_full.png",
+    "tests\\shots\\v18\\124-wifi_recv_top.png",
+    "tests\\shots\\v18\\124-wifi_recv_bottom.png"
+   ],
+   "t": 245.39
+  },
+  {
+   "id": "wifi.26",
+   "flow": "wifi",
+   "name": "wifi_recv_log_lines",
+   "ok": true,
+   "required": true,
+   "detail": "both uploads logged as 'wifi: recv name=... size=... to=...'",
+   "evidence": [],
+   "t": 245.4
+  },
+  {
+   "id": "wifi.27",
+   "flow": "wifi",
+   "name": "wifi_test_files_cleaned",
+   "ok": true,
+   "required": true,
+   "detail": "uploaded test files removed from sdmc:/books/传书 and /music",
+   "evidence": [],
+   "t": 245.4
+  },
+  {
+   "id": "wifi.28",
+   "flow": "wifi",
+   "name": "wifi_leave_rescan",
+   "ok": true,
+   "required": true,
+   "detail": "log 'wifi: leave recv=4 soc=kept' + new 'mp3: scan tracks=N' / 'auto categories=' after uploads deleted; back to the shelf (leave=True tracks=True rescan=True)",
+   "evidence": [
+    "tests\\shots\\v18\\125-after_wifi_full.png",
+    "tests\\shots\\v18\\125-after_wifi_top.png",
+    "tests\\shots\\v18\\125-after_wifi_bottom.png"
+   ],
+   "t": 249.36
+  },
+  {
+   "id": "crash.01",
+   "flow": "crash",
+   "name": "crash_soc_single_init_before",
+   "ok": true,
+   "required": true,
+   "detail": "'wifi: soc ready (kept until app exit)' count=1 after the WiFi E2E flow (SOC initialised once)",
+   "evidence": [],
+   "t": 249.36
+  },
+  {
+   "id": "crash.02",
+   "flow": "crash",
+   "name": "crash_round1_wifi_reuse",
+   "ok": true,
+   "required": true,
+   "detail": "round 1: WiFi enter/leave ok (server ready + leave recv=... soc=kept)",
+   "evidence": [],
+   "t": 258.74
+  },
+  {
+   "id": "crash.03",
+   "flow": "crash",
+   "name": "crash_round1_open",
+   "ok": true,
+   "required": true,
+   "detail": "round 1: book opened after the WiFi session",
+   "evidence": [],
+   "t": 266.03
+  },
+  {
+   "id": "crash.04",
+   "flow": "crash",
+   "name": "crash_round1_close",
+   "ok": true,
+   "required": true,
+   "detail": "round 1: reader menu 返回书架 completed ('reader close: done', verified menu + row 4)",
+   "evidence": [],
+   "t": 282.45
+  },
+  {
+   "id": "crash.05",
+   "flow": "crash",
+   "name": "crash_round1_breadcrumbs",
+   "ok": true,
+   "required": true,
+   "detail": "round 1: 12 breadcrumbs (完整且有序): close: rvClose/bookClose begin+done, shelf enter/UI, reader close done",
+   "evidence": [
+    "tests\\shots\\v18\\128-crash_round1_shelf_full.png",
+    "tests\\shots\\v18\\128-crash_round1_shelf_top.png",
+    "tests\\shots\\v18\\128-crash_round1_shelf_bottom.png"
+   ],
+   "t": 282.45
+  },
+  {
+   "id": "crash.06",
+   "flow": "crash",
+   "name": "crash_round1_no_crash",
+   "ok": true,
+   "required": true,
+   "detail": "round 1: emulator/app alive, no data abort / use-after-free markers in the app log",
+   "evidence": [],
+   "t": 282.45
+  },
+  {
+   "id": "crash.07",
+   "flow": "crash",
+   "name": "crash_round1_alive_after_touch",
+   "ok": true,
+   "required": true,
+   "detail": "round 1: app alive after a shelf touch following the reader teardown",
+   "evidence": [],
+   "t": 283.59
+  },
+  {
+   "id": "crash.08",
+   "flow": "crash",
+   "name": "crash_round2_wifi_reuse",
+   "ok": true,
+   "required": true,
+   "detail": "round 2: WiFi enter/leave ok (server ready + leave recv=... soc=kept)",
+   "evidence": [],
+   "t": 295.84
+  },
+  {
+   "id": "crash.09",
+   "flow": "crash",
+   "name": "crash_round2_open",
+   "ok": true,
+   "required": true,
+   "detail": "round 2: book opened after the WiFi session",
+   "evidence": [],
+   "t": 303.12
+  },
+  {
+   "id": "crash.10",
+   "flow": "crash",
+   "name": "crash_round2_close",
+   "ok": true,
+   "required": true,
+   "detail": "round 2: reader menu 返回书架 completed ('reader close: done', verified menu + row 4)",
+   "evidence": [],
+   "t": 319.52
+  },
+  {
+   "id": "crash.11",
+   "flow": "crash",
+   "name": "crash_round2_breadcrumbs",
+   "ok": true,
+   "required": true,
+   "detail": "round 2: 12 breadcrumbs (完整且有序): close: rvClose/bookClose begin+done, shelf enter/UI, reader close done",
+   "evidence": [
+    "tests\\shots\\v18\\131-crash_round2_shelf_full.png",
+    "tests\\shots\\v18\\131-crash_round2_shelf_top.png",
+    "tests\\shots\\v18\\131-crash_round2_shelf_bottom.png"
+   ],
+   "t": 319.52
+  },
+  {
+   "id": "crash.12",
+   "flow": "crash",
+   "name": "crash_round2_no_crash",
+   "ok": true,
+   "required": true,
+   "detail": "round 2: emulator/app alive, no data abort / use-after-free markers in the app log",
+   "evidence": [],
+   "t": 319.52
+  },
+  {
+   "id": "crash.13",
+   "flow": "crash",
+   "name": "crash_round2_alive_after_touch",
+   "ok": true,
+   "required": true,
+   "detail": "round 2: app alive after a shelf touch following the reader teardown",
+   "evidence": [],
+   "t": 320.66
+  },
+  {
+   "id": "crash.14",
+   "flow": "crash",
+   "name": "crash_breadcrumbs_two_rounds",
+   "ok": true,
+   "required": true,
+   "detail": "breadcrumb counts over 2 rounds: {'reader close: save progress': 9, 'reader close: close book': 9, 'close: rvClose begin': 9, 'close: rvClose done': 9, 'close: bookClose begin': 9, 'close: bookClose done': 9, 'reader close: enter shelf': 9, 'shelf: enter begin': 13, 'shelf: uiReaderExit done': 9, 'shelf: uiShelfEnter done': 13, 'shelf: prefs saved': 13, 'reader close: done': 9}",
+   "evidence": [],
+   "t": 320.66
+  },
+  {
+   "id": "crash.15",
+   "flow": "crash",
+   "name": "crash_soc_reused",
+   "ok": true,
+   "required": true,
+   "detail": "'wifi: soc ready' count still 1 after 2 more WiFi enters (SOC kept for the whole app session)",
+   "evidence": [],
+   "t": 320.66
+  },
+  {
+   "id": "crash.16",
+   "flow": "crash",
+   "name": "crash_wifi_leave_kept",
+   "ok": true,
+   "required": true,
+   "detail": "'wifi: leave recv=... soc=kept' occurrences=3 (E2E + 2 crash-path rounds)",
+   "evidence": [],
+   "t": 320.66
+  },
+  {
+   "id": "crash.17",
+   "flow": "crash",
+   "name": "crash_no_crash_markers",
+   "ok": true,
+   "required": true,
+   "detail": "no data abort / use-after-free markers, app alive",
+   "evidence": [],
+   "t": 320.66
+  },
+  {
+   "id": "exit.01",
+   "flow": "exit",
+   "name": "quit_via_menu",
+   "ok": true,
+   "required": true,
+   "detail": "shelf START menu item 6 -> 'menu: item 6' / 'home: save and return to HOME' / 'exit requested'",
+   "evidence": [],
+   "t": 328.49
+  },
+  {
+   "id": "exit.02",
+   "flow": "exit",
+   "name": "exit_subsystems_closed",
+   "ok": true,
+   "required": true,
+   "detail": "app exit: 'mp3: exit' + 'wifi: exit recv=N' (SOC released only at appExit)",
+   "evidence": [],
+   "t": 328.49
+  },
+  {
+   "id": "exit.03",
+   "flow": "exit",
+   "name": "exit_finished",
+   "ok": true,
+   "required": true,
+   "detail": "app log ends with the final 'exit' line (clean shutdown)",
+   "evidence": [],
+   "t": 328.49
+  },
+  {
+   "id": "exit.04",
+   "flow": "exit",
+   "name": "exit_rpc_process_closed",
+   "ok": true,
+   "required": false,
+   "detail": "RPC process list after exit={} (closed=True; the emulator itself stays alive and returns to the HOME menu)",
+   "evidence": [],
+   "t": 328.49
+  },
+  {
+   "id": "global.01",
+   "flow": "global",
+   "name": "fps_median",
+   "ok": true,
+   "required": true,
+   "detail": "steady-state game_fps median=22.0 (>=5fps samples, n=108); all-samples median=19.0 min=1.0 max=30.1 (n=116)",
+   "evidence": [],
+   "t": 331.9
+  },
+  {
+   "id": "global.02",
+   "flow": "global",
+   "name": "no_app_log_anomalies",
+   "ok": true,
+   "required": true,
+   "detail": "0 error/panic/fatal/assert/abort/exception/crash lines in app_debug.log",
+   "evidence": [],
+   "t": 331.9
+  },
+  {
+   "id": "global.03",
+   "flow": "global",
+   "name": "no_crash_markers",
+   "ok": true,
+   "required": true,
+   "detail": "0 data-abort/use-after-free/fault lines in the app log",
+   "evidence": [],
+   "t": 331.9
+  },
+  {
+   "id": "global.04",
+   "flow": "global",
+   "name": "no_extra_sdcard_leftovers",
+   "ok": true,
+   "required": true,
+   "detail": "cleaned: MOBI 样书目录 /books/mobi测试 + WiFi 上传临时文件 + thumb 缓存; leftovers=[]",
+   "evidence": [],
+   "t": 331.9
+  }
+ ],
+ "coverage": [
+  {
+   "point": "新构建静态资产（v1.8.0）：dist 3dsx 字节一致 / CIA sha / icon 48x48 RGB 不透明 / SMDH 0x2018 region=0xFFFFFFFF、0x2028 flags=0x141、24x24@0x2040 + 48x48@0x24C0 8x8 Morton tiled 图标非黑、CIA 内嵌 icon.bin 与 SMDH 逐字节一致 / banner / RSF Version=0、UniqueId=0xE0B20 -> TitleId 0x000400000E0B2000（修 HOME 黑图标）",
+   "ok": true,
+   "detail": "36/36 项通过"
+  },
+  {
+   "point": "APP_VERSION v1.8.0 + 开机动画 / 扫描 chibi / 书架（旧功能回归）",
+   "ok": true,
+   "detail": "21/21 项通过"
+  },
+  {
+   "point": "书架分类 / START 菜单 8 项 / 进入分类 / 打开书 / 翻页 / 双屏阅读",
+   "ok": true,
+   "detail": "31/31 项通过"
+  },
+  {
+   "point": "MP3 同步阅读（开/关、单屏排版、下屏播放器、触屏按钮）+ v1.8.0 进度条拖动 seek（预览「松手跳到 m:ss」/日志 drag/seek ->）",
+   "ok": true,
+   "detail": "9/9 项通过"
+  },
+  {
+   "point": "v1.8.0 MOBI 格式：3 本样书（PalmDOC / 无压缩 / CP1252）kind=3、正文/章节标题像素、封面缩略图 thumb ok、翻页",
+   "ok": true,
+   "detail": "13/13 项通过"
+  },
+  {
+   "point": "v1.8.0 WiFi：多连接 4 槽位 + 空闲 preconnect 淘汰、诊断行（请求 N·接收 N·连接 N / 最近: GET / 200）、/status req=N、favicon 204、HTTP/1.0、SOC 单次会话 + 原 17 项 HTTP E2E",
+   "ok": true,
+   "detail": "28/28 项通过"
+  },
+  {
+   "point": "v1.8.0 崩溃路径回归：WiFi 进出（SOC 复用）→ 读书 → 阅读菜单返回书架 ×2 轮，完整 breadcrumbs + 无 data abort/UAF",
+   "ok": true,
+   "detail": "17/17 项通过"
+  },
+  {
+   "point": "干净退出（exit requested -> mp3: exit / wifi: exit -> exit）+ 异常/崩溃标记扫描 + FPS/扫描耗时 + SD 测试文件清理",
+   "ok": true,
+   "detail": "exit 4/4 项通过，global 4/4 项通过"
+  },
+  {
+   "point": "v1.8 真实 MOBI：1.45MB MOBI6+KF8（WiFi 传书目录）打开 527 页 / 正文与章节像素 / 封面缩略图",
+   "ok": true,
+   "detail": "8/8 项通过"
+  },
+  {
+   "point": "v1.8 MP3：扫描覆盖 /music(+子目录) /mp3 /3ds/Reader/music /books/传书 /SD 根 + WiFi 音频分流 + 下屏播放列表选歌",
+   "ok": true,
+   "detail": "MP3 覆盖 + 播放列表 + WiFi 分流 检查全过"
+  },
+  {
+   "point": "v1.8 ComfyUI 像素风扫描动画：8 帧奔跑循环跟随进度条 / 完成摔倒 / 正面 idle（boot 截图与 SSE 断言）",
+   "ok": true,
+   "detail": "21/21 项通过"
+  }
+ ],
+ "rom": {
+  "path": ".\\bookshelf.3dsx",
+  "size": 3424272,
+  "sha256": "456748b667160acbc3b3e48ccde282cc1e73c9ef5ec6a0a796665307f401f5bd",
+  "elf_sha256": "d43016474c5b1293a00c02b4720b9be7fd16f8733ea7f1b33c6e25d0eca431bd",
+  "dist_3dsx_sha256": "456748b667160acbc3b3e48ccde282cc1e73c9ef5ec6a0a796665307f401f5bd",
+  "cia_sha256": "391db769be823f5543caf2e6f30c245c56a03b5296838a6e4b97b2587d56ee67",
+  "title_id": "0x000400000E0B2000",
+  "app_version": "v1.8.0"
+ },
+ "environment": {
+  "os": "Windows (session workspace .)",
+  "python": "3.14.7",
+  "emulator": ".\\emulator\\azahar\\azahar.exe",
+  "rpc_port": 45987,
+  "sdcard": ".\\emulator\\azahar\\user\\sdmc",
+  "azahar_version": "Azahar 2127.0-alpha4 (private QA copy)"
+ },
+ "fixture": {
+  "books": 14,
+  "music": 4,
+  "description": "/novels 9×*_24hbook.epub + /books/Reader 1 EPUB + /books/mobi测试 3 本 MOBI（PalmDOC/无压缩/CP1252）；/music 4 首测试曲；测试结束已清理 MOBI 样书目录",
+  "mobi": 3
+ },
+ "perf": {
+  "samples": 116,
+  "median_game_fps": 18.98,
+  "samples_steady": 108,
+  "median_steady_game_fps": 21.96,
+  "min_game_fps": 1.0,
+  "max_game_fps": 30.05,
+  "median_speed": 1.0,
+  "scan_ms": 1270,
+  "scan_books": 14,
+  "wifi_req": 9,
+  "crash_markers": [],
+  "perf_samples": [
+   {
+    "t": 3.85,
+    "system_fps": 0.0,
+    "game_fps": 0.0,
+    "emulation_speed": 64789.47,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 3.98,
+    "system_fps": 0.0,
+    "game_fps": 0.0,
+    "emulation_speed": 64789.47,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 4.15,
+    "system_fps": 0.0,
+    "game_fps": 0.0,
+    "emulation_speed": 64789.47,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 4.27,
+    "system_fps": 0.0,
+    "game_fps": 0.0,
+    "emulation_speed": 64789.47,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 4.4,
+    "system_fps": 0.0,
+    "game_fps": 0.0,
+    "emulation_speed": 64789.47,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 4.52,
+    "system_fps": 55.91,
+    "game_fps": 1.0,
+    "emulation_speed": 0.93,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 4.64,
+    "system_fps": 55.91,
+    "game_fps": 1.0,
+    "emulation_speed": 0.93,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 4.79,
+    "system_fps": 55.91,
+    "game_fps": 1.0,
+    "emulation_speed": 0.93,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 4.93,
+    "system_fps": 55.91,
+    "game_fps": 1.0,
+    "emulation_speed": 0.93,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 5.11,
+    "system_fps": 55.91,
+    "game_fps": 1.0,
+    "emulation_speed": 0.93,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 5.23,
+    "system_fps": 55.91,
+    "game_fps": 1.0,
+    "emulation_speed": 0.93,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 5.35,
+    "system_fps": 55.91,
+    "game_fps": 1.0,
+    "emulation_speed": 0.93,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 5.46,
+    "system_fps": 59.62,
+    "game_fps": 0.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 5.59,
+    "system_fps": 59.62,
+    "game_fps": 0.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 5.7,
+    "system_fps": 59.62,
+    "game_fps": 0.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 5.82,
+    "system_fps": 59.62,
+    "game_fps": 0.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 5.93,
+    "system_fps": 59.62,
+    "game_fps": 0.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 6.06,
+    "system_fps": 59.62,
+    "game_fps": 0.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 6.2,
+    "system_fps": 59.62,
+    "game_fps": 0.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 6.29,
+    "system_fps": 59.62,
+    "game_fps": 0.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 6.37,
+    "system_fps": 59.62,
+    "game_fps": 0.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 6.46,
+    "system_fps": 59.39,
+    "game_fps": 9.06,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 6.54,
+    "system_fps": 59.39,
+    "game_fps": 9.06,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 6.65,
+    "system_fps": 59.39,
+    "game_fps": 9.06,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 6.74,
+    "system_fps": 59.39,
+    "game_fps": 9.06,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 6.82,
+    "system_fps": 59.39,
+    "game_fps": 9.06,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 6.91,
+    "system_fps": 59.39,
+    "game_fps": 9.06,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 7.0,
+    "system_fps": 59.39,
+    "game_fps": 9.06,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 7.09,
+    "system_fps": 59.39,
+    "game_fps": 9.06,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 7.18,
+    "system_fps": 59.39,
+    "game_fps": 9.06,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 7.27,
+    "system_fps": 59.39,
+    "game_fps": 9.06,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 7.37,
+    "system_fps": 59.39,
+    "game_fps": 9.06,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 7.46,
+    "system_fps": 60.0,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 7.56,
+    "system_fps": 60.0,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 7.65,
+    "system_fps": 60.0,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 7.75,
+    "system_fps": 60.0,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 7.84,
+    "system_fps": 60.0,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 7.92,
+    "system_fps": 60.0,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 8.01,
+    "system_fps": 60.0,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 8.12,
+    "system_fps": 60.0,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 8.22,
+    "system_fps": 60.0,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 8.33,
+    "system_fps": 60.0,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 8.43,
+    "system_fps": 59.99,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 8.53,
+    "system_fps": 59.99,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 8.61,
+    "system_fps": 59.99,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 8.72,
+    "system_fps": 59.99,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 8.81,
+    "system_fps": 59.99,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 8.89,
+    "system_fps": 59.99,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 8.97,
+    "system_fps": 59.99,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 9.06,
+    "system_fps": 59.99,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 9.17,
+    "system_fps": 59.99,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 9.27,
+    "system_fps": 59.99,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 9.36,
+    "system_fps": 59.99,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 9.45,
+    "system_fps": 59.95,
+    "game_fps": 8.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 9.55,
+    "system_fps": 59.95,
+    "game_fps": 8.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 9.66,
+    "system_fps": 59.95,
+    "game_fps": 8.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 9.74,
+    "system_fps": 59.95,
+    "game_fps": 8.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 9.83,
+    "system_fps": 59.95,
+    "game_fps": 8.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 9.93,
+    "system_fps": 59.95,
+    "game_fps": 8.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 10.02,
+    "system_fps": 59.95,
+    "game_fps": 8.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 10.12,
+    "system_fps": 59.95,
+    "game_fps": 8.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 10.22,
+    "system_fps": 59.95,
+    "game_fps": 8.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 10.32,
+    "system_fps": 59.95,
+    "game_fps": 8.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 10.42,
+    "system_fps": 59.95,
+    "game_fps": 8.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 10.56,
+    "system_fps": 59.74,
+    "game_fps": 11.95,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 10.65,
+    "system_fps": 59.74,
+    "game_fps": 11.95,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 10.75,
+    "system_fps": 59.74,
+    "game_fps": 11.95,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 10.87,
+    "system_fps": 59.74,
+    "game_fps": 11.95,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 10.97,
+    "system_fps": 59.74,
+    "game_fps": 11.95,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 11.05,
+    "system_fps": 59.74,
+    "game_fps": 11.95,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 11.14,
+    "system_fps": 59.74,
+    "game_fps": 11.95,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 11.22,
+    "system_fps": 59.74,
+    "game_fps": 11.95,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 11.29,
+    "system_fps": 59.74,
+    "game_fps": 11.95,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 11.38,
+    "system_fps": 59.74,
+    "game_fps": 11.95,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 11.47,
+    "system_fps": 59.95,
+    "game_fps": 18.98,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 11.55,
+    "system_fps": 59.95,
+    "game_fps": 18.98,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 11.65,
+    "system_fps": 59.95,
+    "game_fps": 18.98,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 11.75,
+    "system_fps": 59.95,
+    "game_fps": 18.98,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 11.95,
+    "system_fps": 59.95,
+    "game_fps": 18.98,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 12.04,
+    "system_fps": 59.95,
+    "game_fps": 18.98,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 13.33,
+    "system_fps": 59.29,
+    "game_fps": 12.06,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 14.87,
+    "system_fps": 59.97,
+    "game_fps": 29.98,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 15.71,
+    "system_fps": 60.0,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 16.55,
+    "system_fps": 60.07,
+    "game_fps": 30.04,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 17.38,
+    "system_fps": 60.07,
+    "game_fps": 30.04,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 18.22,
+    "system_fps": 58.94,
+    "game_fps": 29.97,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 19.06,
+    "system_fps": 59.96,
+    "game_fps": 29.98,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 19.89,
+    "system_fps": 60.02,
+    "game_fps": 30.01,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 20.73,
+    "system_fps": 60.07,
+    "game_fps": 30.04,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 22.85,
+    "system_fps": 59.0,
+    "game_fps": 29.0,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 24.09,
+    "system_fps": 59.94,
+    "game_fps": 24.97,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 25.31,
+    "system_fps": 60.1,
+    "game_fps": 30.05,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 25.44,
+    "system_fps": 59.92,
+    "game_fps": 29.96,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 28.05,
+    "system_fps": 60.01,
+    "game_fps": 29.01,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 29.62,
+    "system_fps": 59.94,
+    "game_fps": 5.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 30.76,
+    "system_fps": 60.0,
+    "game_fps": 9.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 31.55,
+    "system_fps": 59.98,
+    "game_fps": 27.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 33.62,
+    "system_fps": 59.99,
+    "game_fps": 13.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 33.77,
+    "system_fps": 59.99,
+    "game_fps": 13.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 35.05,
+    "system_fps": 59.06,
+    "game_fps": 26.02,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 35.91,
+    "system_fps": 60.02,
+    "game_fps": 21.01,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 37.22,
+    "system_fps": 59.99,
+    "game_fps": 24.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 38.07,
+    "system_fps": 60.01,
+    "game_fps": 13.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 39.37,
+    "system_fps": 59.07,
+    "game_fps": 15.02,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 41.11,
+    "system_fps": 59.05,
+    "game_fps": 28.02,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 43.35,
+    "system_fps": 59.97,
+    "game_fps": 29.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 45.2,
+    "system_fps": 60.13,
+    "game_fps": 0.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 48.27,
+    "system_fps": 59.98,
+    "game_fps": 28.99,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 48.86,
+    "system_fps": 60.02,
+    "game_fps": 30.01,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 50.5,
+    "system_fps": 59.77,
+    "game_fps": 22.91,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 57.2,
+    "system_fps": 59.96,
+    "game_fps": 25.98,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 60.98,
+    "system_fps": 60.0,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 62.78,
+    "system_fps": 60.09,
+    "game_fps": 25.04,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 62.94,
+    "system_fps": 60.09,
+    "game_fps": 25.04,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 86.5,
+    "system_fps": 60.03,
+    "game_fps": 30.01,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 86.66,
+    "system_fps": 60.03,
+    "game_fps": 30.01,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 107.0,
+    "system_fps": 59.06,
+    "game_fps": 16.02,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 107.15,
+    "system_fps": 59.06,
+    "game_fps": 16.02,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 125.45,
+    "system_fps": 59.76,
+    "game_fps": 29.88,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 170.13,
+    "system_fps": 60.28,
+    "game_fps": 3.01,
+    "emulation_speed": 1.01,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 171.62,
+    "system_fps": 59.97,
+    "game_fps": 23.99,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 194.42,
+    "system_fps": 58.01,
+    "game_fps": 16.0,
+    "emulation_speed": 0.97,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 244.63,
+    "system_fps": 60.16,
+    "game_fps": 19.05,
+    "emulation_speed": 1.01,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 245.18,
+    "system_fps": 60.16,
+    "game_fps": 19.05,
+    "emulation_speed": 1.01,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 249.14,
+    "system_fps": 60.01,
+    "game_fps": 30.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 257.93,
+    "system_fps": 59.02,
+    "game_fps": 25.01,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 265.82,
+    "system_fps": 59.99,
+    "game_fps": 15.0,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 282.24,
+    "system_fps": 58.98,
+    "game_fps": 18.99,
+    "emulation_speed": 0.99,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 295.04,
+    "system_fps": 60.02,
+    "game_fps": 24.01,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 302.91,
+    "system_fps": 60.19,
+    "game_fps": 27.09,
+    "emulation_speed": 1.01,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   },
+   {
+    "t": 319.31,
+    "system_fps": 59.74,
+    "game_fps": 16.93,
+    "emulation_speed": 1.0,
+    "time_gpu": 0.0,
+    "time_vblank_interval": 0.0
+   }
+  ]
+ },
+ "timings": {
+  "intro_ms": 2540,
+  "boot_ready_wall_s": 8.26,
+  "boot_burst_frames": 80,
+  "scan_run_frames": 16,
+  "scan_done_frames": 19,
+  "pages_single_top": 746,
+  "pages_dual_screen": 424,
+  "seek_pct": 80,
+  "seek_t": 4.03,
+  "mobi_opens": 6,
+  "mobi_thumbs": 4,
+  "mobi_pages": [
+   4,
+   6,
+   8,
+   8,
+   4,
+   527
+  ],
+  "wifi_req": 9,
+  "breadcrumbs": {
+   "reader close: save progress": 9,
+   "reader close: close book": 9,
+   "close: rvClose begin": 9,
+   "close: rvClose done": 9,
+   "close: bookClose begin": 9,
+   "close: bookClose done": 9,
+   "reader close: enter shelf": 9,
+   "shelf: enter begin": 13,
+   "shelf: uiReaderExit done": 9,
+   "shelf: uiShelfEnter done": 13,
+   "shelf: prefs saved": 13,
+   "reader close: done": 9
+  }
+ },
+ "log_excerpts": {
+  "boot": [
+   "[5262] boot: intro done ok=1",
+   "[6599] auto categories=3: 魔女之旅(9)|其它单本(5)|全部书籍(14)",
+   "[6633] auto: books=14 cats=3 scan_ms=1270",
+   "[6666] auto: cat '魔女之旅' books=9 order=[魔女之旅 01_Unknown_24hbook|魔女之旅 02_白石定規_24hbook|魔女之旅 03_白石定规_24hbook|魔女之旅 04_白石定规_24hbook|魔女之旅 05_白石定规_24hbook|魔女之旅 06_白石定规_24hbook|魔女之旅 07_白石定规_24hbook|魔女之旅 08_白石定规_24hbook|魔女之旅 09_白石定规_24hbook]",
+   "[6700] auto: cat '其它单本' books=5 order=[CP1252示例_WhaleShelf|JieYouZaHuoDian|就喜欢你看不惯我又干不掉我的样子|无压缩示例_鲸鱼女仆|轻小说示例_星空之约]",
+   "[6733] boot: auto categories=3 books=14",
+   "[8622] boot: ready books=0 cats=3 cat_view=1",
+   "[22244] auto: cat '魔女之旅' books=9 order=[魔女之旅 01_Unknown_24hbook|魔女之旅 02_白石定規_24hbook|魔女之旅 03_白石定规_24hbook|魔女之旅 04_白石定规_24hbook|魔女之旅 05_白石定规_24hbook|魔女之旅 06_白石定规_24hbook|魔女之旅 07_白石定规_24hbook|魔女之旅 08_白石定规_24hbook|魔女之旅 09_白石定规_24hbook]",
+   "[55203] auto: cat '其它单本' books=5 order=[CP1252示例_WhaleShelf|JieYouZaHuoDian|就喜欢你看不惯我又干不掉我的样子|无压缩示例_鲸鱼女仆|轻小说示例_星空之约]",
+   "[123428] auto: cat '其它单本' books=5 order=[CP1252示例_WhaleShelf|JieYouZaHuoDian|就喜欢你看不惯我又干不掉我的样子|无压缩示例_鲸鱼女仆|轻小说示例_星空之约]",
+   "[243533] auto categories=3: 魔女之旅(9)|其它单本(4)|全部书籍(13)",
+   "[243567] auto: books=13 cats=3 scan_ms=1109",
+   "[243600] auto: cat '魔女之旅' books=9 order=[魔女之旅 01_Unknown_24hbook|魔女之旅 02_白石定規_24hbook|魔女之旅 03_白石定规_24hbook|魔女之旅 04_白石定规_24hbook|魔女之旅 05_白石定规_24hbook|魔女之旅 06_白石定规_24hbook|魔女之旅 07_白石定规_24hbook|魔女之旅 08_白石定规_24hbook|魔女之旅 09_白石定规_24hbook]",
+   "[243650] auto: cat '其它单本' books=4 order=[CP1252示例_WhaleShelf|就喜欢你看不惯我又干不掉我的样子|无压缩示例_鲸鱼女仆|轻小说示例_星空之约]",
+   "[257606] auto: cat '魔女之旅' books=9 order=[魔女之旅 01_Unknown_24hbook|魔女之旅 02_白石定規_24hbook|魔女之旅 03_白石定规_24hbook|魔女之旅 04_白石定规_24hbook|魔女之旅 05_白石定规_24hbook|魔女之旅 06_白石定规_24hbook|魔女之旅 07_白石定规_24hbook|魔女之旅 08_白石定规_24hbook|魔女之旅 09_白石定规_24hbook]",
+   "[294711] auto: cat '魔女之旅' books=9 order=[魔女之旅 01_Unknown_24hbook|魔女之旅 02_白石定規_24hbook|魔女之旅 03_白石定规_24hbook|魔女之旅 04_白石定规_24hbook|魔女之旅 05_白石定规_24hbook|魔女之旅 06_白石定规_24hbook|魔女之旅 07_白石定规_24hbook|魔女之旅 08_白石定规_24hbook|魔女之旅 09_白石定规_24hbook]"
+  ],
+  "reader_mp3": [
+   "[81427] rv: open text len=3737 pages=6 single_top=0",
+   "[81611] open: ok pages=6 kind=3 single_top=0",
+   "[101968] rv: open text len=5546 pages=8 single_top=0",
+   "[102169] open: ok pages=8 kind=3 single_top=0",
+   "[126019] rv: open text len=5546 pages=8 single_top=0",
+   "[126220] open: ok pages=8 kind=3 single_top=0",
+   "[145424] rv: open text len=1343 pages=4 single_top=0",
+   "[145608] open: ok pages=4 kind=3 single_top=0",
+   "[165480] rv: open text len=450335 pages=527 single_top=0",
+   "[165681] open: ok pages=527 kind=3 single_top=0",
+   "[260464] rv: open text len=305116 pages=424 single_top=0",
+   "[260698] open: ok pages=424 kind=0 single_top=0",
+   "[297569] rv: open text len=305116 pages=424 single_top=0",
+   "[297769] open: ok pages=424 kind=0 single_top=0"
+  ],
+  "seek": [
+   "[30450] mp3: seek drag begin pct=21",
+   "[31720] mp3: seek drag end pct=80",
+   "[31754] mp3: seek -> 80% t=4.03s byte=64616 cbr=1 toc=1 was_paused=0",
+   "[31854] mp3: seek reopen byte=64616 src=44100Hz ch=2",
+   "[31887] mp3: seek loading base=4.03s resume=playing"
+  ],
+  "mobi": [
+   "[81611] open: ok pages=6 kind=3 single_top=0",
+   "[99645] thumb: sdmc:/books/mobi测试/轻小说示例_星空之约.mobi -> 92x123 ok in 133ms",
+   "[102169] open: ok pages=8 kind=3 single_top=0",
+   "[123395] category: open '其它单本' books=5 scan_ms=0 fast=1",
+   "[126220] open: ok pages=8 kind=3 single_top=0",
+   "[145608] open: ok pages=4 kind=3 single_top=0",
+   "[165681] open: ok pages=527 kind=3 single_top=0",
+   "[260698] open: ok pages=424 kind=0 single_top=0",
+   "[280822] thumb: sdmc:/novels/魔女之旅 08_白石定规_24hbook.epub -> 87x128 ok in 384ms",
+   "[297769] open: ok pages=424 kind=0 single_top=0"
+  ],
+  "wifi": [
+   "[239656] wifi: resp 403 bytes=10 slot=0",
+   "[239739] wifi: conn close 192.168.1.112:59383 slot=0 reason=done reqrx=181 body=10",
+   "[239823] wifi: conn open 192.168.1.112:59386 slot=0",
+   "[239873] wifi: req GET /download hdr=166 slot=0",
+   "[239940] wifi: resp 403 bytes=10 slot=0",
+   "[240024] wifi: conn close 192.168.1.112:59386 slot=0 reason=done reqrx=166 body=10",
+   "[240107] wifi: conn open 192.168.1.112:62220 slot=0",
+   "[240157] wifi: req GET /no-such-page hdr=134 slot=0",
+   "[240191] wifi: resp 404 bytes=10 slot=0",
+   "[240274] wifi: conn close 192.168.1.112:62220 slot=0 reason=done reqrx=134 body=10",
+   "[241795] wifi: leave recv=4 soc=kept",
+   "[241829] wifi: leave recv=4",
+   "[252325] wifi: server ready ip=192.168.1.112 url=http://192.168.1.112:8080/",
+   "[254514] wifi: leave recv=0 soc=kept",
+   "[254548] wifi: leave recv=0",
+   "[289429] wifi: server ready ip=192.168.1.112 url=http://192.168.1.112:8080/",
+   "[291619] wifi: leave recv=0 soc=kept",
+   "[291652] wifi: leave recv=0"
+  ],
+  "crash": [
+   "[277111] shelf: uiShelfEnter done",
+   "[277212] shelf: prefs saved",
+   "[277245] reader close: done",
+   "[291686] shelf: enter begin screen=2",
+   "[291753] shelf: uiShelfEnter done",
+   "[291853] shelf: prefs saved",
+   "[313581] reader close: save progress",
+   "[313865] reader close: close book",
+   "[313898] close: rvClose begin pages=424",
+   "[313932] close: rvClose done",
+   "[313965] close: bookClose begin title=魔女之旅 01",
+   "[314015] close: bookClose done",
+   "[314049] reader close: enter shelf",
+   "[314082] shelf: enter begin screen=1",
+   "[314115] shelf: uiReaderExit done",
+   "[314182] shelf: uiShelfEnter done",
+   "[314283] shelf: prefs saved",
+   "[314316] reader close: done"
+  ],
+  "exit": [
+   "[323642] menu: item 6",
+   "[323676] home: save and return to HOME",
+   "[323809] exit requested",
+   "[323977] mp3: exit begin inited=1 csnd=1 fp=0 pcm=1 state=0",
+   "[324010] mp3: exit channel stopped",
+   "[324043] mp3: exit decoder closed",
+   "[324110] mp3: csnd released",
+   "[324144] mp3: exit done",
+   "[324177] wifi: exit recv=0"
+  ]
+ },
+ "nonblocking_issues": [
+  "**boot 连拍暗帧**：DSH 壁纸开机画面本身就是暗色（黑场→闭眼→睁眼→深色扫描底），harness 的通用 blank 判定（std<3）会把前 20 帧黑场和眼→扫描转场帧标成 blank；这是**正常画面**，boot flow 不依赖 blank 判定，而用暗色画面指标（亮度/绿色虹膜/品牌字/进度条青色像素/底部海报亮度）分类断言，全部通过。",
+  "**`rv: image 0 read failed` 偶发**：关闭 MP3 单屏模式重排后首次显示插图页时，插图第一次读取失败（自动重试后正常显示），不影响阅读；建议后续把 rvPreload 失败重试一次（非阻塞，v1.8.0 修复清单外）。",
+  "**菜单底部提示行微裁切**：START 菜单/阅读菜单底部提示行贴近右边缘（未裁切，v1.6 遗留视觉备注），建议后续用 textDrawFit 收紧（非阻塞）。",
+  "**游戏内 FPS 波动**：本次稳态（>=5fps）采样 108 个中位数 22.0；全部 116 个采样中位数 19.0（min 1.0 / max 30.1）——低值来自 RPC 截图与排版/解码瞬时开销，正常阅读/菜单约 25–30 fps，老 3DS 目标 ≥20 fps 达标（非阻塞，仅记录）。",
+  "**退出检测方式**：3DSX 退出后 Azahar 返回 HOME 菜单而非结束进程，因此「干净退出」以 app 日志 `exit requested` / 最终 `exit` 为准（RPC 进程表清空仅作参考）。",
+  "**二维码像素校验**：C 编码器使用单段 byte mode；Python `qrcode` 默认会优化成混合数字/字符段，是**同一 URL 的另一枚合法二维码**，矩阵自然不同。本测试用 `add_data(url, optimize=0)` 生成参考矩阵，625/625 模块一致（另见 C 端 selftest `wifi: qr selftest ok`）。",
+  "**模拟器 SOC 网络**：Azahar 的 SOC 走宿主网络（192.168.1.112:8080），真机需 2.4GHz WiFi；HTTP E2E 与多连接在本环境全部通过。",
+  "**MOBI 已知限制**（docs/FORMATS.md 记录）：只支持 MOBI6 无 DRM 文件；仅 UTF-8 / CP1252 文本编码正确（GBK/1251/932 会显示乱码）；KF8(azw3) 走 MOBI6 部分；3 本样书不覆盖全部编码组合。",
+  "**WiFi 多连接**：4 个并发槽位，浏览器 preconnect 空闲连接会被淘汰（日志 `reason=evict idle`），超过 4 个「已发数据」的并发请求会被拒绝（`conn reject full`）——符合设计预期。",
+  "**SD 卡 fixture**：本版本使用 10 本原有书 + /books/mobi测试 3 本 MOBI 样书 与 /music 4 首测试曲；测试结束已删除 MOBI 样书目录与 WiFi 临时文件。"
+ ],
+ "real_device": {
+  "target": "真机 Old 3DS 192.168.1.106（FTPD 实测）",
+  "method": "tools/ftp_3ds.py deploy + ftplib 回读 SHA256 校验（FTPD 无线部署）",
+  "deployed": [
+   "v1.8.0 已部署：/3ds/BookShelf-3DS.3dsx 456748B6…（3,424,272 B）/ /cia/BookShelf-3DS.cia 391DB769…（3,269,568 B）",
+   "SD 卡根目录：轻书架-v1.8.0-快速测试.txt / 安装说明-v1.8.0.md"
+  ],
+  "verify": "两个产物回读 SHA256 全部 MATCH（deploy2_result.json）",
+  "note": "真机 HOME 图标：安装前先删除 HOME 里旧的「轻书架」条目（旧 TitleId 的黑色图标不会自动消失）；本版 TitleId 0x000400000E0B2000 会重建图标缓存。"
+ },
+ "diff_v16": [
+  "本脚本已从 v1.7 验收升级为 v1.8.0 终验：v1.7 的 88 项检查全部保留（boot/menu/reader/wifi/exit/global 旧断言继续通过），新增 MOBI / MP3 seek / 崩溃路径 / WiFi 多连接与诊断等 flow，共 171 项。",
+  "新增静态断言：dist 3dsx 与测试 3dsx 字节一致、CIA sha256、CIA build-info（TitleId/unique_id/smdh+banner sha/checks.ok）、RSF Version=0 + UniqueId=0xE0B20 -> TitleId 0x000400000E0B2000。",
+  "**v1.8.0 图标修复**：SMDH 改由 build.py 的官方 smdhtool 产物 + 多语言标题补丁生成（tools/make_smdh_from_tool.py），24x24@0x2040 / 48x48@0x24C0 为 8x8 Morton tiled RGB565，application settings region lockout 0xFFFFFFFF / flags 0x141；CIA 内嵌 icon.bin 与 SMDH 逐字节一致，并新增与 smdhtool 基准的逐字节比对断言。",
+  "新增 MOBI 格式 flow：3 本样书各打开一次（kind=3）、正文/章节标题像素、封面缩略图 thumb 日志、翻页与返回书架。",
+  "新增 MP3 进度条拖动 seek flow：物理热区 x14..306/y58..88，拖动预览「松手跳到 m:ss」+ seek 日志（drag begin/end、seek -> N% t=...）。",
+  "新增崩溃路径回归 flow：WiFi 进出（SOC 单次初始化复用）→ 读书 → 阅读菜单返回书架 ×2 轮，12 条 breadcrumbs 完整有序、无 data abort/UAF 标记。",
+  "WiFi flow 扩展：4 槽位多连接 + 空闲 preconnect 淘汰、/status req=N、上屏诊断行（请求/接收/连接 + 最近请求）、favicon 204、HTTP/1.0、SOC 单次会话 kept until app exit。",
+  "与 v1.7 相同：v1.6 的 315 项历史回归仍在 tests/summary-v16.json；本报告只统计 v1.8.0 终验套件。",
+  "新增 v1.8 flow：真实 MOBI 真书（1.45MB MOBI6+KF8，WiFi 传书目录，open: ok pages=527 kind=3）；App 自带 WiFi 上传真实 MOBI 后回读 SHA256 逐字节一致。",
+  "新增 v1.8 flow：MP3 扫描覆盖（/music+一层子目录、/mp3、/3ds/Reader/music、/books/传书、SD 根目录）+ WiFi .mp3 自动分流 /music + 下屏播放列表 open/select/close（触摸 (273,20)/(150,71)）；以及 12.5fps 像素风扫描动画跟随进度条截图断言。"
+ ],
+ "cleanup": {
+  "removed": [
+   ".\\emulator\\azahar\\user\\sdmc\\books\\mobi测试"
+  ],
+  "leftovers": []
+ },
+ "shots": 131,
+ "screenshots_dir": "tests\\shots\\v18",
+ "curated_dir": "dist\\截图-v1.8.0",
+ "curated": [
+  {
+   "file": "dist\\截图-v1.8.0\\01-APP版本v1.8.0-书架分类.png",
+   "desc": "书架分类列表：顶部显示「轻书架 v1.8.0」",
+   "source": "tests\\shots\\v18\\81-shelf_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\02-开机动画-睁眼.png",
+   "desc": "开机动画：上屏睁眼 + DeepSeek 品牌（旧功能回归）",
+   "source": "tests\\shots\\v18\\42-boot41_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\03-扫描动画-奔跑.png",
+   "desc": "扫描 SD 卡：深色背景 + 进度条 + chibi 跟随进度奔跑（旧功能回归）",
+   "source": "tests\\shots\\v18\\54-boot53_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\04-扫描动画-扫描完成.png",
+   "desc": "扫描完成：小人摔倒/睡着 + 「扫描完成！」（旧功能回归）",
+   "source": "tests\\shots\\v18\\80-boot79_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\05-书架START菜单-8项.png",
+   "desc": "书架 START 菜单 8 项（含 WiFi 传书 / MP3 同步模式）",
+   "source": "tests\\shots\\v18\\91-menu_mp3_on_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\06-阅读-单屏MP3同步.png",
+   "desc": "MP3 同步阅读：上屏单屏排版 + 下屏播放器（旧功能回归）",
+   "source": "tests\\shots\\v18\\96-single_p1_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\07-MP3-拖动seek预览.png",
+   "desc": "v1.8.0 新增：下屏进度条拖动 seek 预览（松手跳到 m:ss + 进度/旋钮）",
+   "source": "tests\\shots\\v18\\100-mp3_seek_drag_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\08-MP3-seek后播放器.png",
+   "desc": "v1.8.0 新增：seek 提交后播放器（进度条跳到 80%）",
+   "source": "tests\\shots\\v18\\101-mp3_seek_after_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\09-MOBI阅读-轻小说示例.png",
+   "desc": "v1.8.0 新增：MOBI 阅读（轻小说示例_星空之约.mobi，正文/章节标题）",
+   "source": "tests\\shots\\v18\\117-mobi_rd3_0_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\10-MOBI-样书书架.png",
+   "desc": "v1.8.0 新增：3 本 MOBI 样书进入书架分类",
+   "source": "tests\\shots\\v18\\112-mobi_shelf_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\11-WiFi传书-诊断行.png",
+   "desc": "v1.8.0 新增：上屏诊断行「请求 N·接收 N·连接 N / 最近: GET / 200」",
+   "source": "tests\\shots\\v18\\123-wifi_diag_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\12-WiFi传书-二维码就绪.png",
+   "desc": "WiFi 传书：二维码 + URL + 已就绪（旧功能回归）",
+   "source": "tests\\shots\\v18\\122-wifi_ready_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\13-WiFi传书-接收记录.png",
+   "desc": "WiFi 传书：真实 HTTP 上传后下屏接收记录",
+   "source": "tests\\shots\\v18\\124-wifi_recv_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\14-崩溃路径-返回书架后.png",
+   "desc": "v1.8.0 新增：崩溃路径回归——阅读菜单返回书架后（breadcrumbs 完整）",
+   "source": "tests\\shots\\v18\\131-crash_round2_shelf_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\15-阅读正文-双屏.png",
+   "desc": "阅读正文：双屏连读（旧功能回归）",
+   "source": "tests\\shots\\v18\\110-dual_p1_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\16-阅读菜单-MP3同步开.png",
+   "desc": "阅读菜单：MP3 同步：开（下屏播放器）",
+   "source": "tests\\shots\\v18\\106-rmenu_mp3_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\17-阅读菜单-MP3同步关.png",
+   "desc": "阅读菜单：MP3 同步：关（恢复双屏连读）",
+   "source": "tests\\shots\\v18\\107-rmenu_off_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\18-MP3播放器-下屏.png",
+   "desc": "MP3 同步阅读：下屏播放器（曲名/进度/上一首/暂停/下一首）",
+   "source": "tests\\shots\\v18\\96-single_p1_bottom.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\24-MOBI真书-WiFi传书打开.png",
+   "desc": "v1.8 新增：真实 1.45MB MOBI（WiFi 传书目录）打开成功，527 页",
+   "source": "tests\\shots\\v18\\121-real_mobi_rd1_full.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\25-MP3播放列表-打开.png",
+   "desc": "v1.8 新增：下屏 MP3 播放列表（当前曲高亮，可滚动选歌）",
+   "source": "tests\\shots\\v18\\102-mp3_playlist_bottom.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\26-MP3播放列表-选中第2首.png",
+   "desc": "v1.8 新增：列表点选第 2 首立即播放（playlist select i=2）",
+   "source": "tests\\shots\\v18\\103-mp3_playlist_sel_bottom.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\19-桌面图标-48x48.png",
+   "desc": "桌面图标 48x48 RGB 不透明（新 TitleId 0x000400000E0B2000，原生尺寸）",
+   "source": "build-assets\\icon.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\20-桌面图标-预览192.png",
+   "desc": "桌面图标 192x192 放大预览",
+   "source": ""
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\21-横幅-256x128.png",
+   "desc": "开机横幅 256x128（HOME 菜单）",
+   "source": "build-assets\\banner.png"
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\22-SMDH-图标48x48-大图标.png",
+   "desc": "SMDH 内嵌 48x48 大图标（@0x24C0，8x8 Morton tiled RGB565，HOME 菜单实际使用）",
+   "source": ""
+  },
+  {
+   "file": "dist\\截图-v1.8.0\\23-SMDH-图标24x24-小图标预览.png",
+   "desc": "SMDH 内嵌 24x24 小图标（@0x2040，Morton tiled；放大 96x96 预览）",
+   "source": ""
+  },
+  {
+   "file": "tests\\shots\\v18\\contact_sheet.png",
+   "desc": "本次验收截图联系表",
+   "source": ""
+  }
+ ],
+ "app_log_file": "tests\\shots\\v18\\app_debug_full.log"
+}

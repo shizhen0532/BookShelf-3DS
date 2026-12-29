@@ -1,0 +1,11 @@
+轻书架 BookShelf 3DS v1.8.0 更新说明（2026-11-09 22:14）
+
+1) SD 卡扫描动画：ComfyUI 像素风奔跑小人（三视图角色 + 参考图像素画风），跟随进度条奔跑，流畅优先。
+2) HOME 图标：再换新 UniqueId 0xE0B20（TitleId 0x000400000E0B2000），SMDH 用官方 smdhtool 图标数据
+   + 多语言标题；安装前请删除 HOME 旧图标。
+3) 真实 MOBI 修复：MOBI6+KF8 双格式 / PalmDOC 多记录 / 文本记录尾部附加数据不再误判「文件损坏」；
+   实测 1.45MB《解忧杂货店》527 页正常阅读。
+4) MP3 扫描范围修复：/music(+一层子目录) /mp3 /3ds/Reader/music /books/传书 /SD 根目录一层；
+   WiFi 上传 mp3 自动分流到 /music；空状态列出扫描目录。
+5) 新增 MP3 播放列表：下屏「列表」按钮 / SELECT 打开，点行播放、滚动、关闭。
+6) 模拟器验收 171/171 通过（详见 tests/REPORT-V18.md），FTPD 已推送本版到真机。

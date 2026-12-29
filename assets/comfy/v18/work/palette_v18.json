@@ -1,0 +1,173 @@
+{
+ "note": "20 colours sampled from the user's reference art (ref-pixel-style-reconstructed-47x61 + three-view chibi)",
+ "native_frame": [
+  64,
+  58
+ ],
+ "texture_2x": [
+  128,
+  116
+ ],
+ "palette": [
+  {
+   "name": "outline",
+   "rgb": [
+    26,
+    22,
+    46
+   ]
+  },
+  {
+   "name": "dark",
+   "rgb": [
+    41,
+    37,
+    61
+   ]
+  },
+  {
+   "name": "deep",
+   "rgb": [
+    19,
+    52,
+    88
+   ]
+  },
+  {
+   "name": "navy",
+   "rgb": [
+    47,
+    50,
+    94
+   ]
+  },
+  {
+   "name": "navy2",
+   "rgb": [
+    52,
+    65,
+    99
+   ]
+  },
+  {
+   "name": "blue_dark",
+   "rgb": [
+    47,
+    76,
+    126
+   ]
+  },
+  {
+   "name": "blue",
+   "rgb": [
+    38,
+    85,
+    135
+   ]
+  },
+  {
+   "name": "blue_mid",
+   "rgb": [
+    38,
+    96,
+    157
+   ]
+  },
+  {
+   "name": "blue_light",
+   "rgb": [
+    83,
+    98,
+    162
+   ]
+  },
+  {
+   "name": "lav",
+   "rgb": [
+    104,
+    116,
+    171
+   ]
+  },
+  {
+   "name": "lav2",
+   "rgb": [
+    141,
+    144,
+    185
+   ]
+  },
+  {
+   "name": "pale",
+   "rgb": [
+    208,
+    219,
+    234
+   ]
+  },
+  {
+   "name": "pale2",
+   "rgb": [
+    226,
+    223,
+    231
+   ]
+  },
+  {
+   "name": "white",
+   "rgb": [
+    242,
+    234,
+    236
+   ]
+  },
+  {
+   "name": "white2",
+   "rgb": [
+    252,
+    247,
+    249
+   ]
+  },
+  {
+   "name": "skin",
+   "rgb": [
+    252,
+    241,
+    237
+   ]
+  },
+  {
+   "name": "skin2",
+   "rgb": [
+    243,
+    215,
+    205
+   ]
+  },
+  {
+   "name": "blush",
+   "rgb": [
+    242,
+    185,
+    182
+   ]
+  },
+  {
+   "name": "eye",
+   "rgb": [
+    31,
+    79,
+    143
+   ]
+  },
+  {
+   "name": "pupil",
+   "rgb": [
+    14,
+    13,
+    31
+   ]
+  }
+ ]
+}

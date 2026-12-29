@@ -1,0 +1,14 @@
+{
+ "run": 8,
+ "fallen": 8,
+ "idle": 9,
+ "native": [
+  64,
+  58
+ ],
+ "texture": [
+  128,
+  116
+ ],
+ "note": "authored pixel frames (see tools/comfy_v18/); ComfyUI design sheets in assets/comfy/v18/raw/"
+}
